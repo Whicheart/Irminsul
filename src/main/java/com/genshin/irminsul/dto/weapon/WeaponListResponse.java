@@ -28,7 +28,7 @@ public class WeaponListResponse {
         private String weaponType;
 
         // 抽卡卡面名
-        private String GachaCardName;
+        private String gachaCardName;
         // 图标名
         private String iconName;
     }

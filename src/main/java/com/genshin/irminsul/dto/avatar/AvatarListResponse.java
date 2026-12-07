@@ -30,7 +30,7 @@ public class AvatarListResponse {
         private String weaponType;
 
         // 抽卡图像名
-        private String GachaIconName;
+        private String gachaIconName;
         // 头像图像名
         private String iconName;
     }
