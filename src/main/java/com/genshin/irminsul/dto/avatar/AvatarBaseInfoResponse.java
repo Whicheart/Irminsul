@@ -1,6 +1,8 @@
 package com.genshin.irminsul.dto.avatar;
 
 import java.util.List;
+
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /** 角色基础信息 */
@@ -74,6 +76,7 @@ public class AvatarBaseInfoResponse {
 
     // 命座名
     @Data
+    @Schema(name = "AvatarConstellation")
     public static class Constellation {
 
         // 变更前文案
@@ -108,6 +111,7 @@ public class AvatarBaseInfoResponse {
 
     // 培养材料分组
     @Data
+    @Schema(name = "AvatarMaterial")
     public static class Material {
 
         // 突破材料
