@@ -1,8 +1,7 @@
 package com.genshin.irminsul.dto.avatar;
 
-import java.util.List;
-
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.util.List;
 import lombok.Data;
 
 /** 角色基础信息 */
