@@ -1,0 +1,35 @@
+{
+  "playerInfo": {
+    "nickname": "Algoinde",
+    "level": 57,
+    "signature": "Meta rejected us. So we rejected the meta.",
+    "worldLevel": 8,
+    "nameCardId": 210001,
+    "finishAchievementNum": 458,
+    "towerFloorIndex": 8,
+    "towerLevelIndex": 3,
+    "showAvatarInfoList": [
+      { "avatarId": 10000021, "level": 90, "energyType": 1 },
+      { "avatarId": 10000032, "level": 90, "energyType": 1 },
+      { "avatarId": 10000037, "level": 90, "energyType": 5 },
+      { "avatarId": 10000025, "level": 80, "energyType": 2 }
+    ],
+    "showNameCardIdList": [210051, 210087, 210018, 210013, 210003, 210006, 210115, 210084, 210053],
+    "profilePicture": { "avatarId": 10000021 },
+    "fetterCount": 13
+  },
+  "ttl": 10,
+  "uid": "618285856",
+  "owner": {
+    "hash": "4Wjv2e",
+    "id": 749,
+    "profile": {
+      "bio": "discord.gg/seRSWBHv4j\r\ntwitter.com/Algoinde twitter.com/EnkaNetwork t.me/Algoinde\r\npatreon.com/Algoinde twitch.tv/Algoinde github.com/Algoinde reddit.com/u/algoinde deviantart.com/Algoinde",
+      "level": 3,
+      "avatar": "https://cdn.enka.network/avatars/9f1dce829b2bf1192a4623eff954d9d4/3c907032fd8d9abc114cb2d108839358.png?65f2f50f65"
+    },
+    "username": "Algoinde",
+    "is_staff": true
+  },
+  "region": "NA"
+}
