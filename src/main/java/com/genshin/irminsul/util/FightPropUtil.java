@@ -31,7 +31,7 @@ public final class FightPropUtil {
             case "FIGHT_PROP_ROCK_ADD_HURT" -> "岩元素伤害加成";
             case "FIGHT_PROP_GRASS_ADD_HURT" -> "草元素伤害加成";
             case "FIGHT_PROP_PHYSICAL_ADD_HURT" -> "物理伤害加成";
-            default -> stat;
+            default -> "未知";
         };
     }
 }
