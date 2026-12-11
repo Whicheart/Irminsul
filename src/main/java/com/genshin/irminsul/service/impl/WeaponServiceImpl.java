@@ -1,5 +1,7 @@
 package com.genshin.irminsul.service.impl;
 
+import com.genshin.irminsul.common.BizException;
+import com.genshin.irminsul.common.ErrorCode;
 import com.genshin.irminsul.dto.weapon.WeaponBaseInfoResponse;
 import com.genshin.irminsul.dto.weapon.WeaponListResponse;
 import com.genshin.irminsul.entity.*;
@@ -125,17 +127,15 @@ public class WeaponServiceImpl implements WeaponService {
     /**
      * 组装武器基础信息
      *
-     * <p>基础攻击与副属性由初始值乘成长曲线再加突破加成得到；武器不存在时返回 null
+     * <p>基础攻击与副属性由初始值乘成长曲线再加突破加成得到；武器不存在时抛出业务异常
      *
      * @param id 武器 ID
-     * @return 武器详情，不存在时为 null
+     * @return 武器详情
+     * @throws BizException 武器不存在时抛出
      */
     @Override
     public WeaponBaseInfoResponse getWeaponBaseInfo(Integer id) {
-        Weapon weapon = weaponRepository.findById(id).orElse(null);
-        if (weapon == null) {
-            return null;
-        }
+        Weapon weapon = weaponRepository.findById(id).orElseThrow(() -> new BizException(ErrorCode.WEAPON_NOT_FOUND));
 
         WeaponPromote promote = weapon.getWeaponPromoteId() == null
                 ? new WeaponPromote()
@@ -352,5 +352,4 @@ public class WeaponServiceImpl implements WeaponService {
         String suffix = icon.startsWith("UI_EquipIcon_") ? icon.substring("UI_EquipIcon_".length()) : icon;
         return "UI_Gacha_EquipIcon_" + suffix;
     }
-
 }

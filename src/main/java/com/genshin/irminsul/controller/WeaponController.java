@@ -45,10 +45,6 @@ public class WeaponController {
      */
     @GetMapping("/{id}/base-info")
     public Result<WeaponBaseInfoResponse> getBaseInfo(@PathVariable Integer id) {
-        WeaponBaseInfoResponse detail = weaponService.getWeaponBaseInfo(id);
-        if (detail == null) {
-            return Result.error(404, "武器不存在");
-        }
-        return Result.ok(detail);
+        return Result.ok(weaponService.getWeaponBaseInfo(id));
     }
 }

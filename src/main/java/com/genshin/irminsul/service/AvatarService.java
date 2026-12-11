@@ -1,5 +1,6 @@
 package com.genshin.irminsul.service;
 
+import com.genshin.irminsul.common.BizException;
 import com.genshin.irminsul.dto.avatar.*;
 import java.util.List;
 
@@ -26,7 +27,8 @@ public interface AvatarService {
      * 查询角色基础信息
      *
      * @param id 角色 ID
-     * @return 角色详情；不存在时返回 null
+     * @return 角色详情
+     * @throws BizException 角色不存在时抛出，错误码为 404
      */
     AvatarBaseInfoResponse getAvatarBaseInfo(Integer id);
 
@@ -35,6 +37,7 @@ public interface AvatarService {
      *
      * @param id 角色 ID
      * @return 装扮数据
+     * @throws BizException 角色不存在时抛出，错误码为 404
      */
     AvatarOutfitResponse getAvatarOutfits(Integer id);
 
@@ -43,6 +46,7 @@ public interface AvatarService {
      *
      * @param id 角色 ID
      * @return 故事数据
+     * @throws BizException 角色不存在时抛出，错误码为 404
      */
     AvatarStoryResponse getAvatarStories(Integer id);
 
@@ -51,6 +55,7 @@ public interface AvatarService {
      *
      * @param id 角色 ID
      * @return 语音数据
+     * @throws BizException 角色不存在时抛出，错误码为 404
      */
     AvatarVoiceResponse getAvatarVoices(Integer id);
 
@@ -58,7 +63,8 @@ public interface AvatarService {
      * 查询角色命座
      *
      * @param id 角色 ID
-     * @return 命座数据；角色不存在时返回 null
+     * @return 命座数据
+     * @throws BizException 角色不存在时抛出，错误码为 404
      */
     AvatarConstellationResponse getAvatarConstellations(Integer id);
 
@@ -66,7 +72,8 @@ public interface AvatarService {
      * 查询角色技能
      *
      * @param id 角色 ID
-     * @return 技能数据；角色不存在时返回 null
+     * @return 技能数据
+     * @throws BizException 角色不存在时抛出，错误码为 404
      */
     AvatarSkillResponse getAvatarSkills(Integer id);
 }

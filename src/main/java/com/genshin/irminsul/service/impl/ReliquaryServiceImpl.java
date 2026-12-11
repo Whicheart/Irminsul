@@ -1,5 +1,7 @@
 package com.genshin.irminsul.service.impl;
 
+import com.genshin.irminsul.common.BizException;
+import com.genshin.irminsul.common.ErrorCode;
 import com.genshin.irminsul.dto.reliquary.ReliquaryBaseInfoResponse;
 import com.genshin.irminsul.dto.reliquary.ReliquaryPropRankResponse;
 import com.genshin.irminsul.dto.reliquary.ReliquarySetListResponse;
@@ -108,17 +110,16 @@ public class ReliquaryServiceImpl implements ReliquaryService {
     /**
      * 组装圣遗物套装基础信息
      *
-     * <p>包含套装效果、部件列表与故事；套装不存在时返回 null
+     * <p>包含套装效果、部件列表与故事；套装不存在时抛出业务异常
      *
      * @param id 套装 ID
-     * @return 套装详情，不存在时为 null
+     * @return 套装详情
+     * @throws BizException 圣遗物套装不存在时抛出
      */
     @Override
     public ReliquaryBaseInfoResponse getReliquaryBaseInfo(Integer id) {
-        ReliquarySet set = reliquarySetRepository.findById(id).orElse(null);
-        if (set == null) {
-            return null;
-        }
+        ReliquarySet set =
+                reliquarySetRepository.findById(id).orElseThrow(() -> new BizException(ErrorCode.RELIQUARY_NOT_FOUND));
 
         EquipAffix affix = set.getEquipAffixId() == null
                 ? null

@@ -1,38 +1,28 @@
 package com.genshin.irminsul.common;
 
 /**
- * 业务异常，由 GlobalExceptionHandler 统一转换为 Result.error
+ * 业务异常，由 GlobalExceptionHandler 统一转换为错误响应
  */
 public class BizException extends RuntimeException {
-    // 业务错误码，原样写入 Result.code
-    private final int code;
+    // 业务错误码与提示
+    private final ErrorCode errorCode;
 
     /**
-     * 使用默认错误码 400 创建业务异常
+     * 使用错误码创建业务异常
      *
-     * @param message 面向调用方的错误提示
+     * @param errorCode 统一错误码
      */
-    public BizException(String message) {
-        this(400, message);
+    public BizException(ErrorCode errorCode) {
+        super(errorCode.getMessage());
+        this.errorCode = errorCode;
     }
 
     /**
-     * 使用指定错误码创建业务异常
+     * 返回错误码
      *
-     * @param code    业务错误码，对应 Result.code
-     * @param message 面向调用方的错误提示
+     * @return 统一错误码
      */
-    public BizException(int code, String message) {
-        super(message);
-        this.code = code;
-    }
-
-    /**
-     * 返回业务错误码
-     *
-     * @return 业务错误码
-     */
-    public int getCode() {
-        return code;
+    public ErrorCode getErrorCode() {
+        return errorCode;
     }
 }

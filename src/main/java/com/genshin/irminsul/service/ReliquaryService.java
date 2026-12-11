@@ -1,5 +1,6 @@
 package com.genshin.irminsul.service;
 
+import com.genshin.irminsul.common.BizException;
 import com.genshin.irminsul.dto.reliquary.ReliquaryBaseInfoResponse;
 import com.genshin.irminsul.dto.reliquary.ReliquaryPropRankResponse;
 import com.genshin.irminsul.dto.reliquary.ReliquarySetListResponse;
@@ -23,7 +24,8 @@ public interface ReliquaryService {
      * 查询圣遗物套装详情
      *
      * @param id 套装 ID
-     * @return 套装详情；不存在时返回 null
+     * @return 套装详情
+     * @throws BizException 圣遗物套装不存在时抛出，错误码为 404
      */
     ReliquaryBaseInfoResponse getReliquaryBaseInfo(Integer id);
 

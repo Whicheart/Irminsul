@@ -1,5 +1,6 @@
 package com.genshin.irminsul.service;
 
+import com.genshin.irminsul.common.BizException;
 import com.genshin.irminsul.dto.weapon.WeaponBaseInfoResponse;
 import com.genshin.irminsul.dto.weapon.WeaponListResponse;
 import java.util.List;
@@ -23,7 +24,8 @@ public interface WeaponService {
      * 查询武器基础信息
      *
      * @param id 武器 ID
-     * @return 武器详情；不存在时返回 null
+     * @return 武器详情
+     * @throws BizException 武器不存在时抛出，错误码为 404
      */
     WeaponBaseInfoResponse getWeaponBaseInfo(Integer id);
 }

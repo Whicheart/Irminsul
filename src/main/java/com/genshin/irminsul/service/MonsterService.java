@@ -1,5 +1,6 @@
 package com.genshin.irminsul.service;
 
+import com.genshin.irminsul.common.BizException;
 import com.genshin.irminsul.dto.monster.MonsterBaseInfoResponse;
 import com.genshin.irminsul.dto.monster.MonsterListResponse;
 import java.util.List;
@@ -21,7 +22,8 @@ public interface MonsterService {
      * 查询敌对生物基础信息
      *
      * @param id 生物 ID
-     * @return 生物详情；不存在时返回 null
+     * @return 生物详情
+     * @throws BizException 敌对生物不存在时抛出，错误码为 404
      */
     MonsterBaseInfoResponse getMonsterBaseInfo(Integer id);
 }

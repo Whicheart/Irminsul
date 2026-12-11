@@ -57,10 +57,6 @@ public class ReliquaryController {
      */
     @GetMapping("/{id}/base-info")
     public Result<ReliquaryBaseInfoResponse> getBaseInfo(@PathVariable Integer id) {
-        ReliquaryBaseInfoResponse detail = reliquaryService.getReliquaryBaseInfo(id);
-        if (detail == null) {
-            return Result.error(404, "圣遗物套装不存在");
-        }
-        return Result.ok(detail);
+        return Result.ok(reliquaryService.getReliquaryBaseInfo(id));
     }
 }

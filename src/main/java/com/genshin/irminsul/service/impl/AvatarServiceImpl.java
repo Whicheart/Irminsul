@@ -1,5 +1,7 @@
 package com.genshin.irminsul.service.impl;
 
+import com.genshin.irminsul.common.BizException;
+import com.genshin.irminsul.common.ErrorCode;
 import com.genshin.irminsul.dto.avatar.*;
 import com.genshin.irminsul.entity.*;
 import com.genshin.irminsul.entity.avatar.*;
@@ -30,13 +32,6 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class AvatarServiceImpl implements AvatarService {
-
-    // 角色关联类型前缀，去掉后即元素/神之眼图标后缀
-    private static final String ASSOC_PREFIX = "ASSOC_TYPE_";
-    // 角色等级上限
-    private static final int MAX_LEVEL = 100;
-    // 突破等级上限，0 表示未突破
-    private static final int MAX_PROMOTE_LEVEL = 6;
 
     // 角色基础信息仓储
     private final AvatarRepository avatarRepository;
@@ -76,6 +71,13 @@ public class AvatarServiceImpl implements AvatarService {
     // 神明清单，用神之心
     private static final Set<Integer> HEART_OF_GOD_AVATAR_IDS =
             Set.of(10000022, 10000030, 10000052, 10000073, 10000106);
+
+    // 角色关联类型前缀，去掉后即元素/神之眼图标后缀
+    private static final String ASSOC_PREFIX = "ASSOC_TYPE_";
+    // 角色等级上限
+    private static final int MAX_LEVEL = 100;
+    // 突破等级上限，0 表示未突破
+    private static final int MAX_PROMOTE_LEVEL = 6;
 
     // 曲线表与等级无关，进程内缓存，改库后重启生效
     private volatile Map<Integer, AvatarCurve> avatarCurveCache;
@@ -166,19 +168,28 @@ public class AvatarServiceImpl implements AvatarService {
     }
 
     /**
-     * 组装角色基础信息
-     *
-     * <p>除基础字段外，还会合并属性成长、突破材料与图像资源；角色不存在时返回 null
+     * 查询角色，不存在时抛出业务异常
      *
      * @param id 角色 ID
-     * @return 角色详情，不存在时为 null
+     * @return 角色实体
+     * @throws BizException 角色不存在时抛出
+     */
+    private Avatar requireAvatar(Integer id) {
+        return avatarRepository.findById(id).orElseThrow(() -> new BizException(ErrorCode.AVATAR_NOT_FOUND));
+    }
+
+    /**
+     * 组装角色基础信息
+     *
+     * <p>除基础字段外，还会合并属性成长、突破材料与图像资源；角色不存在时抛出业务异常
+     *
+     * @param id 角色 ID
+     * @return 角色详情
+     * @throws BizException 角色不存在时抛出
      */
     @Override
     public AvatarBaseInfoResponse getAvatarBaseInfo(Integer id) {
-        Avatar avatar = avatarRepository.findById(id).orElse(null);
-        if (avatar == null) {
-            return null;
-        }
+        Avatar avatar = requireAvatar(id);
 
         AvatarCodex codex = avatarCodexRepository.findById(id).orElse(new AvatarCodex());
         AvatarPromote promote = avatar.getAvatarPromoteId() == null
@@ -527,11 +538,12 @@ public class AvatarServiceImpl implements AvatarService {
      * 查询角色装扮列表，按展示顺序升序；默认装扮使用抽卡立绘
      *
      * @param id 角色 ID
-     * @return 装扮列表，角色不存在时为 null
+     * @return 装扮列表
+     * @throws BizException 角色不存在时抛出
      */
     @Override
     public AvatarOutfitResponse getAvatarOutfits(Integer id) {
-        Avatar avatar = avatarRepository.findById(id).orElse(null);
+        Avatar avatar = requireAvatar(id);
         List<AvatarCostume> costumes = avatarCostumeRepository.findByCharacterId(id);
         Map<String, String> texts = textMapChsUtil.getTexts(costumes.stream()
                 .flatMap(costume ->
@@ -550,10 +562,9 @@ public class AvatarServiceImpl implements AvatarService {
             // 默认时装用角色抽卡立绘
             outfit.setImageName(
                     Boolean.TRUE.equals(costume.getIsDefault())
-                            ? toGachaAvatarImage(avatar == null ? null : avatar.getIconName())
+                            ? toGachaAvatarImage(avatar.getIconName())
                             : toCostumeImage(costume.getFrontIconName()));
-            outfit.setAvatarCardName(
-                    avatar == null || avatar.getIconName() == null ? null : avatar.getIconName() + "_Card");
+            outfit.setAvatarCardName(avatar.getIconName() == null ? null : avatar.getIconName() + "_Card");
             outfit.setCostumeCardName(costume.getFrontIconName() == null ? null : costume.getFrontIconName() + "_Card");
             outfits.add(outfit);
         }
@@ -570,10 +581,12 @@ public class AvatarServiceImpl implements AvatarService {
      * 查询角色故事，按好感分组 ID 升序
      *
      * @param id 角色 ID
-     * @return 故事列表，角色不存在时为 null
+     * @return 故事列表
+     * @throws BizException 角色不存在时抛出
      */
     @Override
     public AvatarStoryResponse getAvatarStories(Integer id) {
+        requireAvatar(id);
         List<FetterStory> stories = fetterStoryRepository.findByAvatarIdOrderByFetterIdAsc(id);
         Set<String> hashes = new LinkedHashSet<>();
         for (FetterStory story : stories) {
@@ -604,10 +617,12 @@ public class AvatarServiceImpl implements AvatarService {
      * 查询角色语音，type 为 1 表示日常、2 表示战斗
      *
      * @param id 角色 ID
-     * @return 语音列表，角色不存在时为 null
+     * @return 语音列表
+     * @throws BizException 角色不存在时抛出
      */
     @Override
     public AvatarVoiceResponse getAvatarVoices(Integer id) {
+        requireAvatar(id);
         List<Fetters> fetters = fettersRepository.findByAvatarIdOrderByTypeAscFetterIdAsc(id);
         Set<String> hashes = new LinkedHashSet<>();
         for (Fetters fetter : fetters) {
@@ -652,14 +667,12 @@ public class AvatarServiceImpl implements AvatarService {
      * 查询角色命座，按命座 ID 升序
      *
      * @param id 角色 ID
-     * @return 命座列表，角色不存在时为 null
+     * @return 命座列表
+     * @throws BizException 角色不存在时抛出
      */
     @Override
     public AvatarConstellationResponse getAvatarConstellations(Integer id) {
-        Avatar avatar = avatarRepository.findById(id).orElse(null);
-        if (avatar == null) {
-            return null;
-        }
+        Avatar avatar = requireAvatar(id);
 
         List<AvatarConstellationResponse.Constellation> constellations = new ArrayList<>();
         AvatarSkillDepot depot = avatar.getSkillDepotId() == null
@@ -703,14 +716,12 @@ public class AvatarServiceImpl implements AvatarService {
      * 查询角色技能与命座数据，过滤内部技能与占位被动
      *
      * @param id 角色 ID
-     * @return 技能数据，角色不存在时为 null
+     * @return 技能数据
+     * @throws BizException 角色不存在时抛出
      */
     @Override
     public AvatarSkillResponse getAvatarSkills(Integer id) {
-        Avatar avatar = avatarRepository.findById(id).orElse(null);
-        if (avatar == null) {
-            return null;
-        }
+        Avatar avatar = requireAvatar(id);
 
         List<AvatarSkillResponse.CombatSkill> combatSkills = new ArrayList<>();
         List<AvatarSkillResponse.PassiveSkill> passiveSkills = new ArrayList<>();
@@ -1112,5 +1123,4 @@ public class AvatarServiceImpl implements AvatarService {
             default -> element;
         };
     }
-
 }

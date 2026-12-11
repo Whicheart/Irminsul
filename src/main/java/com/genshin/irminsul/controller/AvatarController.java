@@ -46,11 +46,7 @@ public class AvatarController {
      */
     @GetMapping("/{id}/base-info")
     public Result<AvatarBaseInfoResponse> getBaseInfo(@PathVariable Integer id) {
-        AvatarBaseInfoResponse detail = avatarService.getAvatarBaseInfo(id);
-        if (detail == null) {
-            return Result.error(404, "角色不存在");
-        }
-        return Result.ok(detail);
+        return Result.ok(avatarService.getAvatarBaseInfo(id));
     }
 
     /**

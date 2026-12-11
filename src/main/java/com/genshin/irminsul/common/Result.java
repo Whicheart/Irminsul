@@ -52,14 +52,13 @@ public class Result<T> {
     }
 
     /**
-     * 构造错误响应
+     * 构造错误响应，仅供同包的 GlobalExceptionHandler 使用
      *
-     * @param code 错误码
-     * @param msg  错误提示
-     * @param <T>  数据类型
+     * @param errorCode 统一错误码
+     * @param <T>       数据类型
      * @return 不含业务数据的错误响应
      */
-    public static <T> Result<T> error(int code, String msg) {
-        return new Result<>(code, msg, null);
+    static <T> Result<T> error(ErrorCode errorCode) {
+        return new Result<>(errorCode.getCode(), errorCode.getMessage(), null);
     }
 }

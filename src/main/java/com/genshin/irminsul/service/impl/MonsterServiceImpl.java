@@ -1,5 +1,7 @@
 package com.genshin.irminsul.service.impl;
 
+import com.genshin.irminsul.common.BizException;
+import com.genshin.irminsul.common.ErrorCode;
 import com.genshin.irminsul.dto.monster.MonsterBaseInfoResponse;
 import com.genshin.irminsul.dto.monster.MonsterListResponse;
 import com.genshin.irminsul.entity.AnimalCodex;
@@ -148,10 +150,11 @@ public class MonsterServiceImpl implements MonsterService {
     /**
      * 组装敌对生物基础信息
      *
-     * <p>先经图鉴取描述与称号，再按成长曲线逐级计算生命、攻击与防御；数据缺失时返回 null
+     * <p>先经图鉴取描述与称号，再按成长曲线逐级计算生命、攻击与防御；数据缺失时抛出业务异常
      *
      * @param id 敌对生物 ID
-     * @return 详情，不存在时为 null
+     * @return 详情
+     * @throws BizException 敌对生物不存在时抛出
      */
     @Override
     public MonsterBaseInfoResponse getMonsterBaseInfo(Integer id) {
@@ -159,16 +162,12 @@ public class MonsterServiceImpl implements MonsterService {
         MonsterBaseInfoResponse dto = new MonsterBaseInfoResponse();
         dto.setId(id);
 
-        // 22110401、23080101、29091001、29091101 在 monster 表中不存在。处理方式：个人倾向于直接返回 null
-        // 29010101、29010103 的 propGrowCurves 字段为空数组。处理方式：个人倾向于采用默认的 GROW_CURVE_HP/ATTACK/DEFENSE 值进行兜底处理
-        AnimalCodex codex = animalCodexRepository.findById(id).orElse(null);
-        if (codex == null) {
-            return null;
-        }
-        Monster monster = monsterRepository.findById(id).orElse(null);
-        if (monster == null) {
-            return null;
-        }
+        // 22110401、23080101、29091001、29091101 在 monster 表中不存在，按资源不存在返回 404
+        // 29010101、29010103 的 propGrowCurves 字段为空数组，采用默认的 GROW_CURVE_HP/ATTACK/DEFENSE 值兜底
+        AnimalCodex codex =
+                animalCodexRepository.findById(id).orElseThrow(() -> new BizException(ErrorCode.MONSTER_NOT_FOUND));
+        Monster monster =
+                monsterRepository.findById(id).orElseThrow(() -> new BizException(ErrorCode.MONSTER_NOT_FOUND));
 
         MonsterDescribe describe = null;
         if (codex.getDescribeId() != null) {

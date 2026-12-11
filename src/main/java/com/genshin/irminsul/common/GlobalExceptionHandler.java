@@ -2,11 +2,14 @@ package com.genshin.irminsul.common;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 /**
- * 全局异常处理：业务异常按原样返回，其余统一兜底为 500
+ * 全局异常处理：业务异常按其错误码返回，其余统一兜底为 500
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -14,15 +17,42 @@ public class GlobalExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     /**
-     * 处理业务异常，按其携带的错误码原样返回
+     * 处理业务异常，HTTP 状态与业务错误码保持一致
      *
      * @param e 业务异常
      * @return 统一错误响应，data 为 null
      */
     @ExceptionHandler(BizException.class)
-    public Result<Void> handleBiz(BizException e) {
-        log.warn("业务异常: {}", e.getMessage());
-        return Result.error(e.getCode(), e.getMessage());
+    public ResponseEntity<Result<Void>> handleBiz(BizException e) {
+        ErrorCode errorCode = e.getErrorCode();
+        log.warn("业务异常: code={}, message={}", errorCode.getCode(), e.getMessage());
+        return ResponseEntity.status(errorCode.getCode()).body(Result.error(errorCode));
+    }
+
+    /**
+     * 处理未知路径，避免被兜底成 500
+     *
+     * @param e 资源不存在异常
+     * @return 404 统一响应
+     */
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<Result<Void>> handleNoResource(NoResourceFoundException e) {
+        log.warn("资源不存在: {}", e.getResourcePath());
+        return ResponseEntity.status(ErrorCode.RESOURCE_NOT_FOUND.getCode())
+                .body(Result.error(ErrorCode.RESOURCE_NOT_FOUND));
+    }
+
+    /**
+     * 处理不支持的请求方法
+     *
+     * @param e 方法不支持异常
+     * @return 405 统一响应
+     */
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<Result<Void>> handleMethodNotSupported(HttpRequestMethodNotSupportedException e) {
+        log.warn("请求方法不支持: {}", e.getMethod());
+        return ResponseEntity.status(ErrorCode.METHOD_NOT_ALLOWED.getCode())
+                .body(Result.error(ErrorCode.METHOD_NOT_ALLOWED));
     }
 
     /**
@@ -32,8 +62,8 @@ public class GlobalExceptionHandler {
      * @return 错误码 500 的统一响应
      */
     @ExceptionHandler(Exception.class)
-    public Result<Void> handleException(Exception e) {
+    public ResponseEntity<Result<Void>> handleException(Exception e) {
         log.error("未捕获异常", e);
-        return Result.error(500, "服务器内部错误");
+        return ResponseEntity.status(ErrorCode.INTERNAL_ERROR.getCode()).body(Result.error(ErrorCode.INTERNAL_ERROR));
     }
 }

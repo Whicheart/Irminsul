@@ -42,10 +42,6 @@ public class MonsterController {
      */
     @GetMapping("/{id}/base-info")
     public Result<MonsterBaseInfoResponse> getBaseInfo(@PathVariable Integer id) {
-        MonsterBaseInfoResponse detail = monsterService.getMonsterBaseInfo(id);
-        if (detail == null) {
-            return Result.error(404, "敌对生物不存在");
-        }
-        return Result.ok(detail);
+        return Result.ok(monsterService.getMonsterBaseInfo(id));
     }
 }
