@@ -1,5 +1,6 @@
 package com.genshin.irminsul.config;
 
+import com.genshin.irminsul.common.PlainDoubleSerializer;
 import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

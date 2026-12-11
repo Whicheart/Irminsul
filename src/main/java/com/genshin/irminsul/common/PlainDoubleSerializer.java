@@ -1,4 +1,4 @@
-package com.genshin.irminsul.config;
+package com.genshin.irminsul.common;
 
 import java.math.BigDecimal;
 import tools.jackson.core.JacksonException;
