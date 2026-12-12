@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 class GlobalExceptionHandlerTest {
 
@@ -18,6 +19,19 @@ class GlobalExceptionHandlerTest {
         assertNotNull(response.getBody());
         assertEquals(404, response.getBody().getCode());
         assertEquals("角色不存在", response.getBody().getMsg());
+    }
+
+    @Test
+    void typeMismatchReturnsBadRequest() {
+        MethodArgumentTypeMismatchException exception = new MethodArgumentTypeMismatchException(
+                "abc", Integer.class, "id", null, new NumberFormatException("abc"));
+
+        ResponseEntity<Result<Void>> response = handler.handleTypeMismatch(exception);
+
+        assertEquals(400, response.getStatusCode().value());
+        assertNotNull(response.getBody());
+        assertEquals(400, response.getBody().getCode());
+        assertEquals("请求参数不合法", response.getBody().getMsg());
     }
 
     @Test
