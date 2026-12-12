@@ -1,19 +1,22 @@
 package com.genshin.irminsul.common;
 
+import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 /**
- * 全局异常处理：业务异常按其错误码返回，其余统一兜底为 500
+ * 全局异常处理：业务异常按其错误码返回，参数校验失败返回 400，其余统一兜底为 500
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
-    // 业务异常记 warn，未预期异常记 error 并输出完整堆栈
+    // 业务异常与参数异常记 warn，未预期异常记 error 并输出完整堆栈
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     /**
@@ -27,6 +30,42 @@ public class GlobalExceptionHandler {
         ErrorCode errorCode = e.getErrorCode();
         log.warn("业务异常: code={}, message={}", errorCode.getCode(), e.getMessage());
         return ResponseEntity.status(errorCode.getCode()).body(Result.error(errorCode));
+    }
+
+    /**
+     * 处理参数类型转换失败
+     *
+     * @param e 参数类型不匹配异常
+     * @return 400 统一响应
+     */
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<Result<Void>> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
+        log.warn("参数类型不匹配: name={}, value={}", e.getName(), e.getValue());
+        return invalidParameter();
+    }
+
+    /**
+     * 处理 Controller 方法参数校验失败
+     *
+     * @param e 方法参数校验异常
+     * @return 400 统一响应
+     */
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    public ResponseEntity<Result<Void>> handleMethodValidation(HandlerMethodValidationException e) {
+        log.warn("参数校验失败: {}", e.getMessage());
+        return invalidParameter();
+    }
+
+    /**
+     * 处理方法级约束校验失败
+     *
+     * @param e 约束违反异常
+     * @return 400 统一响应
+     */
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<Result<Void>> handleConstraintViolation(ConstraintViolationException e) {
+        log.warn("参数校验失败: {}", e.getMessage());
+        return invalidParameter();
     }
 
     /**
@@ -65,5 +104,10 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Result<Void>> handleException(Exception e) {
         log.error("未捕获异常", e);
         return ResponseEntity.status(ErrorCode.INTERNAL_ERROR.getCode()).body(Result.error(ErrorCode.INTERNAL_ERROR));
+    }
+
+    private ResponseEntity<Result<Void>> invalidParameter() {
+        return ResponseEntity.status(ErrorCode.INVALID_PARAMETER.getCode())
+                .body(Result.error(ErrorCode.INVALID_PARAMETER));
     }
 }

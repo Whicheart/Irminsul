@@ -4,6 +4,7 @@ package com.genshin.irminsul.common;
  * 统一错误码，code 同时作为 HTTP 状态码
  */
 public enum ErrorCode {
+    INVALID_PARAMETER(400, "请求参数不合法"),
     AVATAR_NOT_FOUND(404, "角色不存在"),
     WEAPON_NOT_FOUND(404, "武器不存在"),
     RELIQUARY_NOT_FOUND(404, "圣遗物套装不存在"),
