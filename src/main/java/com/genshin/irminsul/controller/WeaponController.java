@@ -4,6 +4,9 @@ import com.genshin.irminsul.common.Result;
 import com.genshin.irminsul.dto.weapon.WeaponBaseInfoResponse;
 import com.genshin.irminsul.dto.weapon.WeaponListResponse;
 import com.genshin.irminsul.service.WeaponService;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Positive;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -33,7 +36,7 @@ public class WeaponController {
     public Result<List<WeaponListResponse.WeaponBrief>> getList(
             @RequestParam(required = false) String name,
             @RequestParam(required = false) List<String> weaponTypes,
-            @RequestParam(required = false) List<Integer> ranks) {
+            @RequestParam(required = false) List<@Min(1) @Max(5) Integer> ranks) {
         return Result.ok(weaponService.getWeaponList(name, weaponTypes, ranks));
     }
 
@@ -44,7 +47,7 @@ public class WeaponController {
      * @return 武器详情；不存在时返回 404 错误响应
      */
     @GetMapping("/{id}/base-info")
-    public Result<WeaponBaseInfoResponse> getBaseInfo(@PathVariable Integer id) {
+    public Result<WeaponBaseInfoResponse> getBaseInfo(@PathVariable @Positive Integer id) {
         return Result.ok(weaponService.getWeaponBaseInfo(id));
     }
 }

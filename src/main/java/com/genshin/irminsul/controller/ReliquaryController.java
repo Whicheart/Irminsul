@@ -5,6 +5,9 @@ import com.genshin.irminsul.dto.reliquary.ReliquaryBaseInfoResponse;
 import com.genshin.irminsul.dto.reliquary.ReliquaryPropRankResponse;
 import com.genshin.irminsul.dto.reliquary.ReliquarySetListResponse;
 import com.genshin.irminsul.service.ReliquaryService;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Positive;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,7 +38,8 @@ public class ReliquaryController {
      */
     @GetMapping("/list")
     public Result<List<ReliquarySetListResponse.RelicSetBrief>> getList(
-            @RequestParam(required = false) String name, @RequestParam(required = false) List<Integer> ranks) {
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) List<@Min(1) @Max(5) Integer> ranks) {
         return Result.ok(reliquaryService.getReliquaryList(name, ranks));
     }
 
@@ -56,7 +60,7 @@ public class ReliquaryController {
      * @return 套装详情；不存在时返回 404 错误响应
      */
     @GetMapping("/{id}/base-info")
-    public Result<ReliquaryBaseInfoResponse> getBaseInfo(@PathVariable Integer id) {
+    public Result<ReliquaryBaseInfoResponse> getBaseInfo(@PathVariable @Positive Integer id) {
         return Result.ok(reliquaryService.getReliquaryBaseInfo(id));
     }
 }

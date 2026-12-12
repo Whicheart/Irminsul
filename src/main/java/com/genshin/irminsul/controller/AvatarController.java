@@ -3,6 +3,7 @@ package com.genshin.irminsul.controller;
 import com.genshin.irminsul.common.Result;
 import com.genshin.irminsul.dto.avatar.*;
 import com.genshin.irminsul.service.AvatarService;
+import jakarta.validation.constraints.Positive;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -45,7 +46,7 @@ public class AvatarController {
      * @return 角色详情；不存在时返回 404 错误响应
      */
     @GetMapping("/{id}/base-info")
-    public Result<AvatarBaseInfoResponse> getBaseInfo(@PathVariable Integer id) {
+    public Result<AvatarBaseInfoResponse> getBaseInfo(@PathVariable @Positive Integer id) {
         return Result.ok(avatarService.getAvatarBaseInfo(id));
     }
 
@@ -56,7 +57,7 @@ public class AvatarController {
      * @return 装扮数据
      */
     @GetMapping("/{id}/outfits")
-    public Result<AvatarOutfitResponse> getAvatarOutfits(@PathVariable Integer id) {
+    public Result<AvatarOutfitResponse> getAvatarOutfits(@PathVariable @Positive Integer id) {
         return Result.ok(avatarService.getAvatarOutfits(id));
     }
 
@@ -67,7 +68,7 @@ public class AvatarController {
      * @return 故事数据
      */
     @GetMapping("/{id}/stories")
-    public Result<AvatarStoryResponse> getAvatarStories(@PathVariable Integer id) {
+    public Result<AvatarStoryResponse> getAvatarStories(@PathVariable @Positive Integer id) {
         return Result.ok(avatarService.getAvatarStories(id));
     }
 
@@ -78,7 +79,7 @@ public class AvatarController {
      * @return 语音数据
      */
     @GetMapping("/{id}/voices")
-    public Result<AvatarVoiceResponse> getAvatarVoices(@PathVariable Integer id) {
+    public Result<AvatarVoiceResponse> getAvatarVoices(@PathVariable @Positive Integer id) {
         return Result.ok(avatarService.getAvatarVoices(id));
     }
 
@@ -89,7 +90,7 @@ public class AvatarController {
      * @return 命座数据；角色不存在时为 null
      */
     @GetMapping("/{id}/constellations")
-    public Result<AvatarConstellationResponse> getAvatarConstellations(@PathVariable Integer id) {
+    public Result<AvatarConstellationResponse> getAvatarConstellations(@PathVariable @Positive Integer id) {
         return Result.ok(avatarService.getAvatarConstellations(id));
     }
 
@@ -100,7 +101,7 @@ public class AvatarController {
      * @return 技能数据；角色不存在时为 null
      */
     @GetMapping("/{id}/skills")
-    public Result<AvatarSkillResponse> getAvatarSkills(@PathVariable Integer id) {
+    public Result<AvatarSkillResponse> getAvatarSkills(@PathVariable @Positive Integer id) {
         return Result.ok(avatarService.getAvatarSkills(id));
     }
 }

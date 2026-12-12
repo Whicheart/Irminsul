@@ -4,6 +4,7 @@ import com.genshin.irminsul.common.Result;
 import com.genshin.irminsul.dto.monster.MonsterBaseInfoResponse;
 import com.genshin.irminsul.dto.monster.MonsterListResponse;
 import com.genshin.irminsul.service.MonsterService;
+import jakarta.validation.constraints.Positive;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -41,7 +42,7 @@ public class MonsterController {
      * @return 生物详情；不存在时返回 404 错误响应
      */
     @GetMapping("/{id}/base-info")
-    public Result<MonsterBaseInfoResponse> getBaseInfo(@PathVariable Integer id) {
+    public Result<MonsterBaseInfoResponse> getBaseInfo(@PathVariable @Positive Integer id) {
         return Result.ok(monsterService.getMonsterBaseInfo(id));
     }
 }
