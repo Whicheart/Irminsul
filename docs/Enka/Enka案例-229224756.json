@@ -1,0 +1,2036 @@
+{
+  "playerInfo": {
+    "nickname": "\u957f\u6b4c",
+    "level": 60,
+    "signature": "\u5fdd\u4e3a\u793e\u7a37\u795e\uff0c\u81ea\u5f53\u6b7b\u793e\u7a37",
+    "worldLevel": 9,
+    "nameCardId": 210268,
+    "finishAchievementNum": 1472,
+    "towerFloorIndex": 12,
+    "towerLevelIndex": 3,
+    "showAvatarInfoList": [
+      { "avatarId": 10000060, "level": 90, "talentLevel": 3, "energyType": 2 },
+      { "avatarId": 10000126, "level": 90, "talentLevel": 2, "energyType": 8 },
+      { "avatarId": 10000089, "level": 90, "talentLevel": 2, "energyType": 2 },
+      { "avatarId": 10000073, "level": 90, "talentLevel": 2, "energyType": 3 },
+      { "avatarId": 10000096, "level": 90, "talentLevel": 2, "energyType": 1 },
+      { "avatarId": 10000120, "level": 90, "talentLevel": 1, "energyType": 4 },
+      { "avatarId": 10000098, "level": 90, "talentLevel": 1, "energyType": 4 },
+      { "avatarId": 10000026, "level": 90, "talentLevel": 1, "energyType": 7 },
+      { "avatarId": 10000082, "level": 90, "talentLevel": 1, "energyType": 3 },
+      { "avatarId": 10000016, "level": 90, "costumeId": 201601, "talentLevel": 6, "energyType": 1 }
+    ],
+    "showNameCardIdList": [
+      210018, 210049, 210044, 210032, 210177, 210187, 210088, 210075, 210050, 210058, 210107,
+      210038, 210023, 210073, 210053, 210119
+    ],
+    "profilePicture": { "id": 11000 },
+    "theaterActIndex": 10,
+    "theaterModeIndex": 134,
+    "theaterStarIndex": 12,
+    "isShowAvatarTalent": true,
+    "fetterCount": 88,
+    "towerStarIndex": 36,
+    "stygianIndex": 5,
+    "stygianSeconds": 284,
+    "stygianId": 5269013
+  },
+  "avatarInfoList": [
+    {
+      "avatarId": 10000060,
+      "propMap": {
+        "1001": { "type": 1001, "ival": "0" },
+        "1002": { "type": 1002, "ival": "6", "val": "6" },
+        "1003": { "type": 1003, "ival": "0" },
+        "1004": { "type": 1004, "ival": "0" },
+        "4001": { "type": 4001, "ival": "90", "val": "90" },
+        "10010": { "type": 10010, "ival": "24000", "val": "24000" },
+        "10049": { "type": 10049, "ival": "12000", "val": "12000" }
+      },
+      "talentIdList": [601, 602, 603],
+      "fightPropMap": {
+        "1": 14450.17578125,
+        "2": 5736.009765625,
+        "3": 0.6525000333786011,
+        "4": 698.3250732421875,
+        "5": 377.1400146484375,
+        "6": 0.093299999833107,
+        "7": 547.9793090820312,
+        "8": 23.149999618530273,
+        "9": 0.05829999968409538,
+        "20": 0.8175999522209167,
+        "21": 0,
+        "22": 1.6036999225616455,
+        "23": 1.9096317291259766,
+        "26": 0,
+        "27": 0,
+        "28": 18.649999618530273,
+        "29": 0,
+        "30": 0,
+        "40": 0,
+        "41": 0,
+        "42": 0.4659999907016754,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0,
+        "54": 0,
+        "55": 0,
+        "56": 0,
+        "72": 70,
+        "80": 0,
+        "1002": 70,
+        "1010": 20611.986328125,
+        "2000": 29614.92578125,
+        "2001": 1140.618896484375,
+        "2002": 603.0765380859375,
+        "2003": 0,
+        "2004": 0,
+        "2005": 0,
+        "2020": 0,
+        "3022": 0,
+        "3045": 0,
+        "3046": 1
+      },
+      "skillDepotId": 6001,
+      "inherentProudSkillList": [602101, 602201, 602301],
+      "skillLevelMap": { "10606": 7, "10607": 10, "10610": 10 },
+      "proudSkillExtraLevelMap": { "6039": 3 },
+      "equipList": [
+        {
+          "itemId": 94543,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 14001,
+            "appendPropIdList": [501222, 501204, 501084, 501033, 501204, 501204, 501031, 501224]
+          },
+          "flat": {
+            "nameTextMapHash": "2246743396",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15020_4",
+            "equipType": "EQUIP_BRACER",
+            "setId": 15020,
+            "setNameTextMapHash": "2276480251",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 14 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 11.7 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 23 },
+              { "appendPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 9.3 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP", "statValue": 4780 }
+          }
+        },
+        {
+          "itemId": 94523,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 12001,
+            "appendPropIdList": [501022, 501223, 501201, 501063, 501223, 501204, 501223, 501061]
+          },
+          "flat": {
+            "nameTextMapHash": "2543687028",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15020_2",
+            "equipType": "EQUIP_NECKLACE",
+            "setId": 15020,
+            "setNameTextMapHash": "2276480251",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 239 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 21 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 6.6 },
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 9.3 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK", "statValue": 311 }
+          }
+        },
+        {
+          "itemId": 94553,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 10002,
+            "appendPropIdList": [501052, 501204, 501221, 501092, 501204, 501202, 501201, 501054]
+          },
+          "flat": {
+            "nameTextMapHash": "2883400780",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15020_5",
+            "equipType": "EQUIP_SHOES",
+            "setId": 15020,
+            "setNameTextMapHash": "2276480251",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 35 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 13.6 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 5.4 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE_PERCENT", "statValue": 5.8 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 36514,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 15011,
+            "appendPropIdList": [
+              501204, 501224, 501032, 501051, 501204, 501202, 501203, 501053, 501032
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "1674295492",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15036_1",
+            "equipType": "EQUIP_RING",
+            "setId": 15036,
+            "setNameTextMapHash": "352459163",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 14.4 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 7.8 },
+              { "appendPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 9.3 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 31 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_WATER_ADD_HURT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 94534,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 13008,
+            "appendPropIdList": [
+              501023, 501203, 501231, 501242, 501204, 501021, 501022, 501204, 501232
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "2950341876",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15020_3",
+            "equipType": "EQUIP_DRESS",
+            "setId": 15020,
+            "setNameTextMapHash": "2276480251",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 717 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 11.3 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 9.7 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 19 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 62.2 }
+          }
+        },
+        {
+          "itemId": 15401,
+          "weapon": { "level": 90, "promoteLevel": 6, "affixMap": { "115401": 4 } },
+          "flat": {
+            "nameTextMapHash": "1240067179",
+            "rankLevel": 4,
+            "itemType": "ITEM_WEAPON",
+            "icon": "UI_EquipIcon_Bow_Zephyrus",
+            "weaponStats": [
+              { "appendPropId": "FIGHT_PROP_BASE_ATTACK", "statValue": 454 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 61.3 }
+            ]
+          }
+        }
+      ],
+      "fetterInfo": { "expLevel": 10 }
+    },
+    {
+      "avatarId": 10000126,
+      "propMap": {
+        "1001": { "type": 1001, "ival": "0" },
+        "1002": { "type": 1002, "ival": "6", "val": "6" },
+        "1003": { "type": 1003, "ival": "0" },
+        "1004": { "type": 1004, "ival": "0" },
+        "4001": { "type": 4001, "ival": "90", "val": "90" },
+        "10010": { "type": 10010, "ival": "24000", "val": "24000" },
+        "10049": { "type": 10049, "ival": "12000", "val": "12000" }
+      },
+      "talentIdList": [1261, 1262],
+      "fightPropMap": {
+        "1": 12919.4365234375,
+        "2": 5078.75,
+        "3": 0.093299999833107,
+        "4": 766.657470703125,
+        "5": 311,
+        "7": 956.8502197265625,
+        "8": 57.869998931884766,
+        "9": 1.6064999103546143,
+        "20": 0.5282999873161316,
+        "21": 0,
+        "22": 3.1806480884552,
+        "23": 1,
+        "26": 0,
+        "27": 0,
+        "28": 219.8699951171875,
+        "29": 0,
+        "30": 0,
+        "40": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0,
+        "54": 0,
+        "55": 0,
+        "56": 0,
+        "76": 60,
+        "81": 0,
+        "1006": 60,
+        "1010": 11466.6201171875,
+        "2000": 19203.5703125,
+        "2001": 1077.657470703125,
+        "2002": 2551.900146484375,
+        "2003": 0,
+        "2004": 0,
+        "2020": 0,
+        "3002": 0,
+        "3006": 0,
+        "3009": 0,
+        "3014": 0,
+        "3023": 0,
+        "3045": 0,
+        "3046": 1
+      },
+      "skillDepotId": 12601,
+      "inherentProudSkillList": [1262101, 1262201, 1262301, 1262501],
+      "skillLevelMap": { "11261": 1, "11262": 10, "11265": 10 },
+      "equipList": [
+        {
+          "itemId": 41544,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 14001,
+            "appendPropIdList": [
+              501224, 501091, 501242, 501203, 501221, 501242, 501222, 501222, 501222
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "2285927636",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15041_4",
+            "equipType": "EQUIP_BRACER",
+            "setId": 15041,
+            "setNameTextMapHash": "3690673363",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 31.9 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE_PERCENT", "statValue": 5.1 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 37 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 3.5 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP", "statValue": 4780 }
+          }
+        },
+        {
+          "itemId": 97524,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 12001,
+            "appendPropIdList": [
+              501224, 501202, 501093, 501243, 501223, 501204, 501221, 501242, 501204
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "3341872204",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15023_2",
+            "equipType": "EQUIP_NECKLACE",
+            "setId": 15023,
+            "setNameTextMapHash": "1558036915",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 20.2 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 10.9 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE_PERCENT", "statValue": 6.6 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 40 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK", "statValue": 311 }
+          }
+        },
+        {
+          "itemId": 41554,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 10006,
+            "appendPropIdList": [
+              501202, 501241, 501223, 501024, 501204, 501223, 501203, 501204, 501201
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "3203605788",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15041_5",
+            "equipType": "EQUIP_SHOES",
+            "setId": 15041,
+            "setNameTextMapHash": "3690673363",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 17.1 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 16 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 14 },
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 299 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_DEFENSE_PERCENT", "statValue": 58.3 }
+          }
+        },
+        {
+          "itemId": 41513,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 15006,
+            "appendPropIdList": [501204, 501221, 501082, 501244, 501224, 501203, 501244, 501084]
+          },
+          "flat": {
+            "nameTextMapHash": "1975574836",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15041_1",
+            "equipType": "EQUIP_RING",
+            "setId": 15041,
+            "setNameTextMapHash": "3690673363",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 7.4 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 13.2 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 42 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 47 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_DEFENSE_PERCENT", "statValue": 58.3 }
+          }
+        },
+        {
+          "itemId": 41533,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 13008,
+            "appendPropIdList": [501093, 501201, 501033, 501081, 501202, 501031, 501092, 501202]
+          },
+          "flat": {
+            "nameTextMapHash": "3439449092",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15041_3",
+            "equipType": "EQUIP_DRESS",
+            "setId": 15041,
+            "setNameTextMapHash": "3690673363",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_DEFENSE_PERCENT", "statValue": 12.4 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 8.9 },
+              { "appendPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 9.3 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 16 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 62.2 }
+          }
+        },
+        {
+          "itemId": 11514,
+          "weapon": { "level": 90, "promoteLevel": 6, "affixMap": { "111514": 0 } },
+          "flat": {
+            "nameTextMapHash": "1818340435",
+            "rankLevel": 5,
+            "itemType": "ITEM_WEAPON",
+            "icon": "UI_EquipIcon_Sword_Needle",
+            "weaponStats": [
+              { "appendPropId": "FIGHT_PROP_BASE_ATTACK", "statValue": 542 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 88.2 }
+            ]
+          }
+        }
+      ],
+      "fetterInfo": { "expLevel": 10 }
+    },
+    {
+      "avatarId": 10000089,
+      "propMap": {
+        "1001": { "type": 1001, "ival": "0" },
+        "1002": { "type": 1002, "ival": "6", "val": "6" },
+        "1003": { "type": 1003, "ival": "0" },
+        "1004": { "type": 1004, "ival": "0" },
+        "4001": { "type": 4001, "ival": "90", "val": "90" },
+        "10010": { "type": 10010, "ival": "24000", "val": "24000" },
+        "10049": { "type": 10049, "ival": "12000", "val": "12000" }
+      },
+      "talentIdList": [891, 892],
+      "fightPropMap": {
+        "1": 15307.388671875,
+        "2": 5048.8798828125,
+        "3": 1.242799997329712,
+        "4": 698.3250732421875,
+        "5": 417.989990234375,
+        "6": 0.09910000115633011,
+        "7": 695.5416870117188,
+        "8": 16.200000762939453,
+        "9": 0.24050000309944153,
+        "20": 0.8639999628067017,
+        "21": 0,
+        "22": 1.1604000329971313,
+        "23": 1.95583176612854,
+        "26": 0,
+        "27": 0,
+        "28": 34.970001220703125,
+        "29": 0,
+        "30": 0,
+        "40": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0,
+        "54": 0,
+        "55": 0,
+        "56": 0,
+        "72": 60,
+        "1002": 60,
+        "1010": 27408.685546875,
+        "2000": 39380.2890625,
+        "2001": 1185.51904296875,
+        "2002": 879.0194702148438,
+        "2003": 0,
+        "2004": 0,
+        "2020": 0,
+        "3045": 0,
+        "3046": 1
+      },
+      "skillDepotId": 8901,
+      "inherentProudSkillList": [892101, 892201, 892301],
+      "skillLevelMap": { "10891": 1, "10892": 10, "10895": 10 },
+      "equipList": [
+        {
+          "itemId": 91544,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 14001,
+            "appendPropIdList": [
+              501033, 501223, 501204, 501053, 501222, 501034, 501224, 501201, 501054
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "481511932",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15017_4",
+            "equipType": "EQUIP_BRACER",
+            "setId": 15017,
+            "setNameTextMapHash": "1337665995",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 11.1 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 21 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 6.6 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 37 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP", "statValue": 4780 }
+          }
+        },
+        {
+          "itemId": 91523,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 12001,
+            "appendPropIdList": [501242, 501081, 501233, 501203, 501202, 501202, 501241, 501202]
+          },
+          "flat": {
+            "nameTextMapHash": "1170797788",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15017_2",
+            "equipType": "EQUIP_NECKLACE",
+            "setId": 15017,
+            "setNameTextMapHash": "1337665995",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 35 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 16 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 5.8 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 12.8 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK", "statValue": 311 }
+          }
+        },
+        {
+          "itemId": 77554,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 10002,
+            "appendPropIdList": [
+              501234, 501202, 501023, 501223, 501224, 501202, 501201, 501201, 501233
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "744413500",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15003_5",
+            "equipType": "EQUIP_SHOES",
+            "setId": 15003,
+            "setNameTextMapHash": "147298547",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 12.3 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 11.7 },
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 269 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 14.8 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 91514,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 15002,
+            "appendPropIdList": [
+              501054, 501224, 501092, 501061, 501064, 501092, 501092, 501223, 501224
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "3374741748",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15017_1",
+            "equipType": "EQUIP_RING",
+            "setId": 15017,
+            "setNameTextMapHash": "1337665995",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 19 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 22.5 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE_PERCENT", "statValue": 17.5 },
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 9.9 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 91533,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 13007,
+            "appendPropIdList": [501224, 501233, 501051, 501093, 501053, 501054, 501232, 501232]
+          },
+          "flat": {
+            "nameTextMapHash": "3587145204",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15017_3",
+            "equipType": "EQUIP_DRESS",
+            "setId": 15017,
+            "setNameTextMapHash": "1337665995",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 7.8 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 16.2 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 51 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE_PERCENT", "statValue": 6.6 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_CRITICAL", "statValue": 31.1 }
+          }
+        },
+        {
+          "itemId": 11401,
+          "weapon": { "level": 90, "promoteLevel": 6, "affixMap": { "111401": 4 } },
+          "flat": {
+            "nameTextMapHash": "2474354867",
+            "rankLevel": 4,
+            "itemType": "ITEM_WEAPON",
+            "icon": "UI_EquipIcon_Sword_Zephyrus",
+            "weaponStats": [
+              { "appendPropId": "FIGHT_PROP_BASE_ATTACK", "statValue": 454 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 61.3 }
+            ]
+          }
+        }
+      ],
+      "fetterInfo": { "expLevel": 10 }
+    },
+    {
+      "avatarId": 10000073,
+      "propMap": {
+        "1001": { "type": 1001, "ival": "0" },
+        "1002": { "type": 1002, "ival": "6", "val": "6" },
+        "1003": { "type": 1003, "ival": "0" },
+        "1004": { "type": 1004, "ival": "0" },
+        "4001": { "type": 4001, "ival": "90", "val": "90" },
+        "10010": { "type": 10010, "ival": "24000", "val": "24000" },
+        "10049": { "type": 10049, "ival": "12000", "val": "12000" }
+      },
+      "talentIdList": [731, 732],
+      "fightPropMap": {
+        "1": 10360.041015625,
+        "2": 5228.1298828125,
+        "3": 0.11079999804496765,
+        "4": 840.802734375,
+        "5": 394.6400146484375,
+        "6": 0.4080999791622162,
+        "7": 630.214599609375,
+        "8": 97.22000122070312,
+        "9": 0.13120000064373016,
+        "20": 0.640999972820282,
+        "21": 0,
+        "22": 1.0906000137329102,
+        "23": 1,
+        "26": 0,
+        "27": 0,
+        "28": 608.2743530273438,
+        "29": 0,
+        "30": 0,
+        "40": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0.6159999966621399,
+        "44": 0,
+        "45": 0,
+        "46": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0,
+        "54": 0,
+        "55": 0,
+        "56": 0,
+        "73": 50,
+        "1003": 50,
+        "1010": 10376.3623046875,
+        "2000": 16736.0625,
+        "2001": 1578.5743408203125,
+        "2002": 810.1187744140625,
+        "2003": 0,
+        "2004": 0,
+        "2020": 0,
+        "3006": 0,
+        "3008": 0,
+        "3009": 0,
+        "3010": 0,
+        "3011": 0,
+        "3012": 0,
+        "3013": 0,
+        "3014": 0,
+        "3045": 0,
+        "3046": 1
+      },
+      "skillDepotId": 7301,
+      "inherentProudSkillList": [732101, 732201, 732301],
+      "skillLevelMap": { "10731": 7, "10732": 10, "10735": 10 },
+      "equipList": [
+        {
+          "itemId": 20543,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 14001,
+            "appendPropIdList": [501242, 501063, 501052, 501202, 501204, 501063, 501054, 501244]
+          },
+          "flat": {
+            "nameTextMapHash": "2547354684",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15025_4",
+            "equipType": "EQUIP_BRACER",
+            "setId": 15025,
+            "setNameTextMapHash": "1675078771",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 42 },
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 10.5 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 35 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 7 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP", "statValue": 4780 }
+          }
+        },
+        {
+          "itemId": 20524,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 12001,
+            "appendPropIdList": [
+              501222, 501094, 501204, 501083, 501092, 501204, 501204, 501222, 501201
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "3071962292",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15025_2",
+            "equipType": "EQUIP_NECKLACE",
+            "setId": 15025,
+            "setNameTextMapHash": "1675078771",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 12.4 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE_PERCENT", "statValue": 13.1 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 14.4 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 21 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK", "statValue": 311 }
+          }
+        },
+        {
+          "itemId": 20554,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 10008,
+            "appendPropIdList": [
+              501064, 501081, 501051, 501221, 501222, 501221, 501064, 501062, 501061
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "1476546916",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15025_5",
+            "equipType": "EQUIP_SHOES",
+            "setId": 15025,
+            "setNameTextMapHash": "1675078771",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 20.4 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 16 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 14 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 17.1 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 187 }
+          }
+        },
+        {
+          "itemId": 31514,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 15014,
+            "appendPropIdList": [
+              501082, 501224, 501201, 501033, 501224, 501034, 501204, 501223, 501223
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "2283541548",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15031_1",
+            "equipType": "EQUIP_RING",
+            "setId": 15031,
+            "setNameTextMapHash": "1249831355",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 19 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 29.5 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 6.6 },
+              { "appendPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 11.1 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_GRASS_ADD_HURT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 20533,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 13007,
+            "appendPropIdList": [501054, 501021, 501062, 501082, 501052, 501022, 501084, 501063]
+          },
+          "flat": {
+            "nameTextMapHash": "1439834244",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15025_3",
+            "equipType": "EQUIP_DRESS",
+            "setId": 15025,
+            "setNameTextMapHash": "1675078771",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 35 },
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 448 },
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 9.9 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 42 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_CRITICAL", "statValue": 31.1 }
+          }
+        },
+        {
+          "itemId": 14511,
+          "weapon": { "level": 90, "promoteLevel": 6, "affixMap": { "114511": 0 } },
+          "flat": {
+            "nameTextMapHash": "1201790155",
+            "rankLevel": 5,
+            "itemType": "ITEM_WEAPON",
+            "icon": "UI_EquipIcon_Catalyst_Ayus",
+            "weaponStats": [
+              { "appendPropId": "FIGHT_PROP_BASE_ATTACK", "statValue": 542 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 265 }
+            ]
+          }
+        }
+      ],
+      "fetterInfo": { "expLevel": 10 }
+    },
+    {
+      "avatarId": 10000096,
+      "propMap": {
+        "1001": { "type": 1001, "ival": "0" },
+        "1002": { "type": 1002, "ival": "6", "val": "6" },
+        "1003": { "type": 1003, "ival": "0" },
+        "1004": { "type": 1004, "ival": "0" },
+        "4001": { "type": 4001, "ival": "90", "val": "90" },
+        "10010": { "type": 10010, "ival": "24000", "val": "24000" },
+        "10049": { "type": 10049, "ival": "12000", "val": "12000" }
+      },
+      "talentIdList": [961, 962],
+      "fightPropMap": {
+        "1": 13103.125,
+        "2": 5945.14013671875,
+        "3": 0.09319999814033508,
+        "4": 1016.359619140625,
+        "5": 363.52001953125,
+        "6": 0.7333999872207642,
+        "7": 764.7116088867188,
+        "8": 16.200000762939453,
+        "9": 0.050999999046325684,
+        "20": 0.8886119723320007,
+        "21": 0,
+        "22": 1.9017999172210693,
+        "23": 1,
+        "26": 0,
+        "27": 0,
+        "28": 65.2699966430664,
+        "29": 0,
+        "30": 0,
+        "40": 0.4659999907016754,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0,
+        "54": 0,
+        "55": 0,
+        "56": 0,
+        "70": 60,
+        "1000": 2.5555200576782227,
+        "1010": 20269.4765625,
+        "2000": 20269.4765625,
+        "2001": 2125.27783203125,
+        "2002": 819.9119262695312,
+        "2003": 0,
+        "2004": 0,
+        "2020": 0,
+        "3045": 0,
+        "3046": 1
+      },
+      "skillDepotId": 9601,
+      "inherentProudSkillList": [962101, 962201, 962301],
+      "skillLevelMap": { "10961": 10, "10962": 10, "10965": 10 },
+      "equipList": [
+        {
+          "itemId": 35543,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 14001,
+            "appendPropIdList": [501061, 501201, 501223, 501054, 501223, 501203, 501202, 501223]
+          },
+          "flat": {
+            "nameTextMapHash": "832863356",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15035_4",
+            "equipType": "EQUIP_BRACER",
+            "setId": 15035,
+            "setNameTextMapHash": "1492569491",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 4.1 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 9.3 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 21 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 19 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP", "statValue": 4780 }
+          }
+        },
+        {
+          "itemId": 35523,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 12001,
+            "appendPropIdList": [501224, 501032, 501202, 501081, 501032, 501201, 501223, 501224]
+          },
+          "flat": {
+            "nameTextMapHash": "575540372",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15035_2",
+            "equipType": "EQUIP_NECKLACE",
+            "setId": 15035,
+            "setNameTextMapHash": "1492569491",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 22.5 },
+              { "appendPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 9.3 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 5.8 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 16 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK", "statValue": 311 }
+          }
+        },
+        {
+          "itemId": 46554,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 10004,
+            "appendPropIdList": [
+              501201, 501051, 501244, 501224, 501221, 501054, 501202, 501223, 501221
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "3342541060",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15046_5",
+            "equipType": "EQUIP_SHOES",
+            "setId": 15046,
+            "setNameTextMapHash": "1086878883",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 5.8 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 33 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 23 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 25.6 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 35514,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 15008,
+            "appendPropIdList": [
+              501204, 501221, 501022, 501244, 501202, 501222, 501024, 501201, 501242
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "1867204900",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15035_1",
+            "equipType": "EQUIP_RING",
+            "setId": 15035,
+            "setNameTextMapHash": "1492569491",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 9.7 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 11.7 },
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 538 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 42 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_FIRE_ADD_HURT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 35533,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 13007,
+            "appendPropIdList": [501062, 501021, 501224, 501091, 501224, 501021, 501221, 501021]
+          },
+          "flat": {
+            "nameTextMapHash": "1150905740",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15035_3",
+            "equipType": "EQUIP_DRESS",
+            "setId": 15035,
+            "setNameTextMapHash": "1492569491",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 4.7 },
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 627 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 21 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE_PERCENT", "statValue": 5.1 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_CRITICAL", "statValue": 31.1 }
+          }
+        },
+        {
+          "itemId": 13512,
+          "weapon": { "level": 90, "promoteLevel": 6, "affixMap": { "113512": 0 } },
+          "flat": {
+            "nameTextMapHash": "2944936171",
+            "rankLevel": 5,
+            "itemType": "ITEM_WEAPON",
+            "icon": "UI_EquipIcon_Pole_BloodMoon",
+            "weaponStats": [
+              { "appendPropId": "FIGHT_PROP_BASE_ATTACK", "statValue": 674 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 22.1 }
+            ]
+          }
+        }
+      ],
+      "fetterInfo": { "expLevel": 10 }
+    },
+    {
+      "avatarId": 10000120,
+      "propMap": {
+        "1001": { "type": 1001, "ival": "0" },
+        "1002": { "type": 1002, "ival": "6", "val": "6" },
+        "1003": { "type": 1003, "ival": "0" },
+        "1004": { "type": 1004, "ival": "0" },
+        "4001": { "type": 4001, "ival": "90", "val": "90" },
+        "10010": { "type": 10010, "ival": "24000", "val": "24000" },
+        "10049": { "type": 10049, "ival": "12000", "val": "12000" }
+      },
+      "talentIdList": [1201],
+      "fightPropMap": {
+        "1": 12490.830078125,
+        "2": 6423.1298828125,
+        "3": 0.040800001472234726,
+        "4": 1025.9267578125,
+        "5": 349.9000244140625,
+        "6": 1.2001999616622925,
+        "7": 808.5191650390625,
+        "8": 23.149999618530273,
+        "20": 0.7294120192527771,
+        "21": 0,
+        "22": 2.4075000286102295,
+        "23": 1,
+        "26": 0,
+        "27": 0,
+        "28": 124.29000091552734,
+        "29": 0,
+        "30": 0,
+        "40": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0,
+        "54": 0,
+        "55": 0,
+        "56": 0,
+        "71": 80,
+        "1001": 30.59998321533203,
+        "1010": 13906.3662109375,
+        "2000": 19423.5859375,
+        "2001": 2607.14404296875,
+        "2002": 831.669189453125,
+        "2003": 0,
+        "2004": 0,
+        "2020": 0,
+        "3045": 0,
+        "3046": 1
+      },
+      "skillDepotId": 12001,
+      "inherentProudSkillList": [1202101, 1202201, 1202301, 1202501],
+      "skillLevelMap": { "11201": 1, "11202": 4, "11205": 10 },
+      "equipList": [
+        {
+          "itemId": 41543,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 14001,
+            "appendPropIdList": [501202, 501222, 501064, 501054, 501203, 501222, 501064, 501224]
+          },
+          "flat": {
+            "nameTextMapHash": "3665899652",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15041_4",
+            "equipType": "EQUIP_BRACER",
+            "setId": 15041,
+            "setNameTextMapHash": "3690673363",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 6.6 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 20.2 },
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 11.7 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 19 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP", "statValue": 4780 }
+          }
+        },
+        {
+          "itemId": 32524,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 12001,
+            "appendPropIdList": [
+              501084, 501061, 501203, 501224, 501204, 501224, 501204, 501224, 501222
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "3166098676",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15032_2",
+            "equipType": "EQUIP_NECKLACE",
+            "setId": 15032,
+            "setNameTextMapHash": "3410220315",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 23 },
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 4.1 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 11.3 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 29.5 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK", "statValue": 311 }
+          }
+        },
+        {
+          "itemId": 41554,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 10004,
+            "appendPropIdList": [
+              501024, 501224, 501031, 501202, 501203, 501224, 501202, 501024, 501204
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "3203605788",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15041_5",
+            "equipType": "EQUIP_SHOES",
+            "setId": 15041,
+            "setNameTextMapHash": "3690673363",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 598 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 15.5 },
+              { "appendPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 4.1 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 13.6 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 41514,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 15004,
+            "appendPropIdList": [
+              501201, 501221, 501054, 501024, 501022, 501222, 501222, 501223, 501204
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "2006583388",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15041_1",
+            "equipType": "EQUIP_RING",
+            "setId": 15041,
+            "setNameTextMapHash": "3690673363",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 6.6 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 24.9 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 19 },
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 538 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 41533,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 13008,
+            "appendPropIdList": [501063, 501204, 501024, 501243, 501204, 501064, 501244, 501021]
+          },
+          "flat": {
+            "nameTextMapHash": "3439449092",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15041_3",
+            "equipType": "EQUIP_DRESS",
+            "setId": 15041,
+            "setNameTextMapHash": "3690673363",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 11.1 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 7.8 },
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 508 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 44 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 62.2 }
+          }
+        },
+        {
+          "itemId": 13516,
+          "weapon": { "level": 90, "promoteLevel": 6, "affixMap": { "113516": 0 } },
+          "flat": {
+            "nameTextMapHash": "3869745515",
+            "rankLevel": 5,
+            "itemType": "ITEM_WEAPON",
+            "icon": "UI_EquipIcon_Pole_TummaLyhty",
+            "weaponStats": [
+              { "appendPropId": "FIGHT_PROP_BASE_ATTACK", "statValue": 674 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 22.1 }
+            ]
+          }
+        }
+      ],
+      "fetterInfo": { "expLevel": 10 }
+    },
+    {
+      "avatarId": 10000098,
+      "propMap": {
+        "1001": { "type": 1001, "ival": "0" },
+        "1002": { "type": 1002, "ival": "6", "val": "6" },
+        "1003": { "type": 1003, "ival": "0" },
+        "1004": { "type": 1004, "ival": "0" },
+        "4001": { "type": 4001, "ival": "90", "val": "90" },
+        "10010": { "type": 10010, "ival": "24000", "val": "24000" },
+        "10049": { "type": 10049, "ival": "12000", "val": "12000" }
+      },
+      "talentIdList": [981],
+      "fightPropMap": {
+        "1": 12956.173828125,
+        "2": 4780,
+        "3": 0.040800001472234726,
+        "4": 1011.5760498046875,
+        "5": 50.570003509521484,
+        "6": 0.8324999809265137,
+        "7": 783.9254760742188,
+        "8": 90.27000427246094,
+        "20": 0.44419997930526733,
+        "21": 0,
+        "22": 2.068023920059204,
+        "23": 1,
+        "26": 0,
+        "27": 0,
+        "28": 0,
+        "29": 0,
+        "30": 0,
+        "40": 0.12,
+        "41": 0.12,
+        "42": 0.12,
+        "43": 0.12,
+        "44": 0.12,
+        "45": 0.12,
+        "46": 0.12,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0,
+        "54": 0,
+        "55": 0,
+        "56": 0,
+        "71": 60,
+        "1001": 48.495601654052734,
+        "1010": 18264.78515625,
+        "2000": 18264.78515625,
+        "2001": 1904.2830810546875,
+        "2002": 874.1954956054688,
+        "2003": 0,
+        "2004": 0,
+        "2020": 0,
+        "3045": 0,
+        "3046": 1
+      },
+      "skillDepotId": 9801,
+      "inherentProudSkillList": [982101, 982201, 982301],
+      "skillLevelMap": { "10981": 1, "10982": 10, "10985": 10 },
+      "equipList": [
+        {
+          "itemId": 98544,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 14001,
+            "appendPropIdList": [
+              501081, 501062, 501223, 501052, 501063, 501224, 501223, 501221, 501062
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "2551502100",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15024_4",
+            "equipType": "EQUIP_BRACER",
+            "setId": 15024,
+            "setNameTextMapHash": "3626267699",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 16 },
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 14.6 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 27.2 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 16 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP", "statValue": 4780 }
+          }
+        },
+        {
+          "itemId": 98554,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 10004,
+            "appendPropIdList": [
+              501203, 501224, 501031, 501081, 501204, 501082, 501084, 501224, 501224
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "2051366940",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15024_5",
+            "equipType": "EQUIP_SHOES",
+            "setId": 15024,
+            "setNameTextMapHash": "3626267699",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 7.4 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 23.3 },
+              { "appendPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 4.1 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 58 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 98533,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 13008,
+            "appendPropIdList": [501081, 501052, 501202, 501061, 501203, 501202, 501054, 501202]
+          },
+          "flat": {
+            "nameTextMapHash": "2861668684",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15024_3",
+            "equipType": "EQUIP_DRESS",
+            "setId": 15024,
+            "setNameTextMapHash": "3626267699",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 16 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 35 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 12.8 },
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 4.1 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 62.2 }
+          }
+        },
+        {
+          "itemId": 11509,
+          "weapon": { "level": 90, "promoteLevel": 6, "affixMap": { "111509": 0 } },
+          "flat": {
+            "nameTextMapHash": "4124851547",
+            "rankLevel": 5,
+            "itemType": "ITEM_WEAPON",
+            "icon": "UI_EquipIcon_Sword_Narukami",
+            "weaponStats": [
+              { "appendPropId": "FIGHT_PROP_BASE_ATTACK", "statValue": 674 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 44.1 }
+            ]
+          }
+        }
+      ],
+      "fetterInfo": { "expLevel": 10 }
+    },
+    {
+      "avatarId": 10000026,
+      "propMap": {
+        "1001": { "type": 1001, "ival": "0" },
+        "1002": { "type": 1002, "ival": "6", "val": "6" },
+        "1003": { "type": 1003, "ival": "0" },
+        "1004": { "type": 1004, "ival": "0" },
+        "4001": { "type": 4001, "ival": "90", "val": "90" },
+        "10010": { "type": 10010, "ival": "24000", "val": "24000" },
+        "10049": { "type": 10049, "ival": "12000", "val": "12000" }
+      },
+      "talentIdList": [261],
+      "fightPropMap": {
+        "1": 12735.748046875,
+        "2": 5586.6298828125,
+        "4": 858.806396484375,
+        "5": 377.1400146484375,
+        "6": 0.739300012588501,
+        "7": 799.2965698242188,
+        "8": 18.520000457763672,
+        "20": 0.836899995803833,
+        "21": 0,
+        "22": 1.4402999877929688,
+        "23": 2.029399871826172,
+        "26": 0,
+        "27": 0,
+        "28": 0,
+        "29": 0,
+        "30": 0,
+        "40": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "44": 0.4659999907016754,
+        "45": 0,
+        "46": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0,
+        "54": 0,
+        "55": 0,
+        "56": 0,
+        "74": 70,
+        "1010": 18322.37890625,
+        "2000": 18322.37890625,
+        "2001": 1870.8619384765625,
+        "2002": 817.8165893554688,
+        "2003": 0,
+        "2004": 0,
+        "2020": 0,
+        "3045": 0,
+        "3046": 1
+      },
+      "skillDepotId": 2601,
+      "inherentProudSkillList": [262101, 262201, 262301],
+      "skillLevelMap": { "10261": 10, "10262": 10, "10265": 10 },
+      "equipList": [
+        {
+          "itemId": 47543,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 14001,
+            "appendPropIdList": [501204, 501054, 501224, 501233, 501204, 501223, 501204, 501232]
+          },
+          "flat": {
+            "nameTextMapHash": "797409684",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15047_4",
+            "equipType": "EQUIP_BRACER",
+            "setId": 15047,
+            "setNameTextMapHash": "3710268723",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 11.7 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 19 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 14.8 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 11 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP", "statValue": 4780 }
+          }
+        },
+        {
+          "itemId": 47524,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 12001,
+            "appendPropIdList": [
+              501204, 501232, 501222, 501082, 501222, 501224, 501234, 501223, 501204
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "2385105332",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15047_2",
+            "equipType": "EQUIP_NECKLACE",
+            "setId": 15047,
+            "setNameTextMapHash": "3710268723",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 7.8 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 11.7 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 27.2 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 19 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK", "statValue": 311 }
+          }
+        },
+        {
+          "itemId": 47553,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 10004,
+            "appendPropIdList": [501202, 501053, 501233, 501224, 501222, 501221, 501231, 501234]
+          },
+          "flat": {
+            "nameTextMapHash": "1881017764",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15047_5",
+            "equipType": "EQUIP_SHOES",
+            "setId": 15047,
+            "setNameTextMapHash": "3710268723",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 3.1 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 18 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 16.8 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 19.4 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 71514,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 15012,
+            "appendPropIdList": [
+              501023, 501201, 501223, 501233, 501024, 501202, 501222, 501022, 501221
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "2854632820",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_14001_1",
+            "equipType": "EQUIP_RING",
+            "setId": 14001,
+            "setNameTextMapHash": "933076115",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 807 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 5.8 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 18.7 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 5.8 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_WIND_ADD_HURT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 47533,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 13007,
+            "appendPropIdList": [501051, 501063, 501234, 501224, 501052, 501061, 501232, 501222]
+          },
+          "flat": {
+            "nameTextMapHash": "320954868",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15047_3",
+            "equipType": "EQUIP_DRESS",
+            "setId": 15047,
+            "setNameTextMapHash": "3710268723",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 29 },
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 9.3 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 11.7 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 14 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_CRITICAL", "statValue": 31.1 }
+          }
+        },
+        {
+          "itemId": 13415,
+          "weapon": { "level": 90, "promoteLevel": 6, "affixMap": { "113415": 4 } },
+          "flat": {
+            "nameTextMapHash": "1148024091",
+            "rankLevel": 4,
+            "itemType": "ITEM_WEAPON",
+            "icon": "UI_EquipIcon_Pole_Mori",
+            "weaponStats": [
+              { "appendPropId": "FIGHT_PROP_BASE_ATTACK", "statValue": 510 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 45.9 }
+            ]
+          }
+        }
+      ],
+      "fetterInfo": { "expLevel": 10 }
+    },
+    {
+      "avatarId": 10000082,
+      "propMap": {
+        "1001": { "type": 1001, "ival": "0" },
+        "1002": { "type": 1002, "ival": "6", "val": "6" },
+        "1003": { "type": 1003, "ival": "0" },
+        "1004": { "type": 1004, "ival": "0" },
+        "4001": { "type": 4001, "ival": "90", "val": "90" },
+        "10010": { "type": 10010, "ival": "24000", "val": "24000" },
+        "10049": { "type": 10049, "ival": "12000", "val": "12000" }
+      },
+      "talentIdList": [821],
+      "fightPropMap": {
+        "1": 13348.04296875,
+        "2": 7110.27978515625,
+        "3": 2.141751766204834,
+        "4": 800.61328125,
+        "5": 311,
+        "6": 0.10490000247955322,
+        "7": 499.56036376953125,
+        "8": 23.149999618530273,
+        "9": 0.20409999787807465,
+        "20": 0.08500000089406967,
+        "21": 0,
+        "22": 0.616599977016449,
+        "23": 1.4211000204086304,
+        "26": 0.659000039100647,
+        "27": 0,
+        "28": 151.52999877929688,
+        "29": 0,
+        "30": 0,
+        "40": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0,
+        "54": 0,
+        "55": 0,
+        "56": 0,
+        "73": 80,
+        "1003": 80,
+        "1010": 49046.51953125,
+        "2000": 49046.51953125,
+        "2001": 1195.59765625,
+        "2002": 624.670654296875,
+        "2003": 0,
+        "2004": 0,
+        "2020": 0,
+        "3045": 0,
+        "3046": 1
+      },
+      "skillDepotId": 8201,
+      "inherentProudSkillList": [822101, 822201, 822301],
+      "skillLevelMap": { "10821": 1, "10822": 10, "10825": 10 },
+      "equipList": [
+        {
+          "itemId": 96544,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 14001,
+            "appendPropIdList": [
+              501033, 501094, 501232, 501243, 501242, 501242, 501033, 501032, 501092
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "3762687276",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15022_4",
+            "equipType": "EQUIP_BRACER",
+            "setId": 15022,
+            "setNameTextMapHash": "1756609915",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 15.2 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE_PERCENT", "statValue": 13.1 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 5.2 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 58 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP", "statValue": 4780 }
+          }
+        },
+        {
+          "itemId": 33523,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 12001,
+            "appendPropIdList": [501094, 501031, 501022, 501062, 501034, 501064, 501034, 501021]
+          },
+          "flat": {
+            "nameTextMapHash": "1541052924",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15033_2",
+            "equipType": "EQUIP_NECKLACE",
+            "setId": 15033,
+            "setNameTextMapHash": "2803305851",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_DEFENSE_PERCENT", "statValue": 7.3 },
+              { "appendPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 15.7 },
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 448 },
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 10.5 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK", "statValue": 311 }
+          }
+        },
+        {
+          "itemId": 96554,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 10002,
+            "appendPropIdList": [
+              501021, 501234, 501084, 501241, 501242, 501024, 501021, 501022, 501021
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "3924169836",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15022_5",
+            "equipType": "EQUIP_SHOES",
+            "setId": 15022,
+            "setNameTextMapHash": "1756609915",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 1165 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 6.5 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 23 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 35 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 77513,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 15002,
+            "appendPropIdList": [501203, 501022, 501234, 501222, 501021, 501234, 501221, 501233]
+          },
+          "flat": {
+            "nameTextMapHash": "1979055244",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15003_1",
+            "equipType": "EQUIP_RING",
+            "setId": 15003,
+            "setNameTextMapHash": "147298547",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 3.5 },
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 448 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 18.8 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 11.7 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 33533,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 13009,
+            "appendPropIdList": [501241, 501023, 501034, 501233, 501034, 501242, 501233, 501244]
+          },
+          "flat": {
+            "nameTextMapHash": "2682079468",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15033_3",
+            "equipType": "EQUIP_DRESS",
+            "setId": 15033,
+            "setNameTextMapHash": "2803305851",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 58 },
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 269 },
+              { "appendPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 11.7 },
+              { "appendPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 11.7 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HEAL_ADD", "statValue": 35.9 }
+          }
+        },
+        {
+          "itemId": 14505,
+          "weapon": { "level": 90, "promoteLevel": 6, "affixMap": { "114505": 0 } },
+          "flat": {
+            "nameTextMapHash": "4007372867",
+            "rankLevel": 5,
+            "itemType": "ITEM_WEAPON",
+            "icon": "UI_EquipIcon_Catalyst_Morax",
+            "weaponStats": [
+              { "appendPropId": "FIGHT_PROP_BASE_ATTACK", "statValue": 608 },
+              { "appendPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 49.6 }
+            ]
+          }
+        }
+      ],
+      "fetterInfo": { "expLevel": 10 }
+    },
+    {
+      "avatarId": 10000016,
+      "propMap": {
+        "1001": { "type": 1001, "ival": "0" },
+        "1002": { "type": 1002, "ival": "6", "val": "6" },
+        "1003": { "type": 1003, "ival": "0" },
+        "1004": { "type": 1004, "ival": "0" },
+        "4001": { "type": 4001, "ival": "90", "val": "90" },
+        "10010": { "type": 10010, "ival": "24000", "val": "24000" },
+        "10049": { "type": 10049, "ival": "12000", "val": "12000" }
+      },
+      "talentIdList": [161, 162, 163, 164, 165, 166],
+      "fightPropMap": {
+        "1": 12980.666015625,
+        "2": 5556.759765625,
+        "3": 0.15160000324249268,
+        "4": 1009.1842651367188,
+        "5": 377.1399841308594,
+        "6": 0.9567999839782715,
+        "7": 783.9254760742188,
+        "8": 34.720001220703125,
+        "20": 0.9407119750976562,
+        "21": 0,
+        "22": 1.6111000776290894,
+        "23": 1.5180000066757202,
+        "26": 0,
+        "27": 0,
+        "28": 128.20999145507812,
+        "29": 0,
+        "30": 0,
+        "40": 0,
+        "41": 0,
+        "42": 0,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0,
+        "54": 0,
+        "55": 0,
+        "56": 0,
+        "70": 40,
+        "1000": 40,
+        "1010": 20505.294921875,
+        "2000": 20505.294921875,
+        "2001": 2351.91162109375,
+        "2002": 818.6455078125,
+        "2003": 0,
+        "2004": 0,
+        "2020": 0,
+        "3045": 0,
+        "3046": 1
+      },
+      "skillDepotId": 1601,
+      "inherentProudSkillList": [162101, 162201, 162301],
+      "skillLevelMap": { "10160": 6, "10161": 7, "10165": 7 },
+      "proudSkillExtraLevelMap": { "1632": 3, "1639": 3 },
+      "equipList": [
+        {
+          "itemId": 75544,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 14001,
+            "appendPropIdList": [
+              501034, 501221, 501204, 501081, 501033, 501222, 501223, 501221, 501031
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "955499956",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15001_4",
+            "equipType": "EQUIP_BRACER",
+            "setId": 15001,
+            "setNameTextMapHash": "1212345779",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_HP_PERCENT", "statValue": 15.2 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 24.1 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 3.9 },
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 16 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_HP", "statValue": 4780 }
+          }
+        },
+        {
+          "itemId": 75523,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 12001,
+            "appendPropIdList": [501082, 501203, 501223, 501244, 501223, 501224, 501244, 501222]
+          },
+          "flat": {
+            "nameTextMapHash": "2090506404",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15001_2",
+            "equipType": "EQUIP_NECKLACE",
+            "setId": 15001,
+            "setNameTextMapHash": "1212345779",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_DEFENSE", "statValue": 19 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 3.5 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 28 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 47 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK", "statValue": 311 }
+          }
+        },
+        {
+          "itemId": 75553,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 10007,
+            "appendPropIdList": [501223, 501203, 501053, 501064, 501053, 501224, 501063, 501222]
+          },
+          "flat": {
+            "nameTextMapHash": "1493169484",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15001_5",
+            "equipType": "EQUIP_SHOES",
+            "setId": 15001,
+            "setNameTextMapHash": "1212345779",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 21 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 3.5 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 35 },
+              { "appendPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 11.1 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_CHARGE_EFFICIENCY", "statValue": 51.8 }
+          }
+        },
+        {
+          "itemId": 32513,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 15004,
+            "appendPropIdList": [501023, 501223, 501201, 501241, 501202, 501221, 501221, 501223]
+          },
+          "flat": {
+            "nameTextMapHash": "3386315228",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15032_1",
+            "equipType": "EQUIP_RING",
+            "setId": 15032,
+            "setNameTextMapHash": "3410220315",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 269 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 24.9 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 5.8 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 16 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_ATTACK_PERCENT", "statValue": 46.6 }
+          }
+        },
+        {
+          "itemId": 75534,
+          "reliquary": {
+            "level": 21,
+            "mainPropId": 13007,
+            "appendPropIdList": [
+              501021, 501244, 501222, 501052, 501223, 501052, 501024, 501242, 501244
+            ]
+          },
+          "flat": {
+            "nameTextMapHash": "1855279292",
+            "rankLevel": 5,
+            "itemType": "ITEM_RELIQUARY",
+            "icon": "UI_RelicIcon_15001_3",
+            "equipType": "EQUIP_DRESS",
+            "setId": 15001,
+            "setNameTextMapHash": "1212345779",
+            "reliquarySubstats": [
+              { "appendPropId": "FIGHT_PROP_HP", "statValue": 508 },
+              { "appendPropId": "FIGHT_PROP_ELEMENT_MASTERY", "statValue": 65 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL_HURT", "statValue": 13.2 },
+              { "appendPropId": "FIGHT_PROP_ATTACK", "statValue": 31 }
+            ],
+            "reliquaryMainstat": { "mainPropId": "FIGHT_PROP_CRITICAL", "statValue": 31.1 }
+          }
+        },
+        {
+          "itemId": 12512,
+          "weapon": { "level": 90, "promoteLevel": 6, "affixMap": { "112512": 0 } },
+          "flat": {
+            "nameTextMapHash": "3812523339",
+            "rankLevel": 5,
+            "itemType": "ITEM_WEAPON",
+            "icon": "UI_EquipIcon_Claymore_GoldenVerdict",
+            "weaponStats": [
+              { "appendPropId": "FIGHT_PROP_BASE_ATTACK", "statValue": 674 },
+              { "appendPropId": "FIGHT_PROP_CRITICAL", "statValue": 22.1 }
+            ]
+          }
+        }
+      ],
+      "fetterInfo": { "expLevel": 10 },
+      "costumeId": 201601
+    }
+  ],
+  "ttl": 60,
+  "uid": "229224756",
+  "region": "CN"
+}

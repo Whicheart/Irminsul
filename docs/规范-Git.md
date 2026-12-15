@@ -6,7 +6,7 @@
 - 提交信息遵循 Conventional Commits。
 - 提交信息格式为 `type(scope): description`，type 与 scope 部分使用英文，description 部分使用中文。
 
-### 部分特殊提交说明规范
+### 文档提交说明规范
 
 文档相关提交说明统一为：docs(涉及文档): 新增/更新涉及文档。
 
@@ -17,6 +17,8 @@
 - docs(agents): 更新 AGENTS
 - docs(agents): 新增 AGENTS 相关文档
 - docs(agents): 更新 AGENTS 及其相关文档
+
+注：除非用户主动要求，否则默认文档类变更不进行提交。
 
 ## 提交分组规范
 

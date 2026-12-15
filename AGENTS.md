@@ -15,19 +15,19 @@
 
 ## 技术栈
 
-| 类别   | 技术                                     | 补充说明 |
-|------|----------------------------------------|------|
-| 语言   | Java 17                                |      |
-| 框架   | Spring Boot 4.0.1                      |      |
-| Web  | Spring WebMVC                          |      |
-| 数据库  | Spring Data MongoDB                    |      |
-| 缓存   | Caffeine                               |      |
-| 接口文档 | SpringDoc OpenAPI 3.0.0                |      |
-| 工具   | Lombok                                 |      |
-| 开发   | Spring Boot DevTools                   |      |
-| 测试   | Spring WebMVC Test                     |      |
-| 构建   | Maven                                  |      |
-| 格式化  | Spotless + Palantir Java Format 3.10.3 |      |
+| 类别   | 技术                                     |
+|------|----------------------------------------|
+| 语言   | Java 17                                |
+| 框架   | Spring Boot 4.0.1                      |
+| Web  | Spring WebMVC                          |
+| 数据库  | Spring Data MongoDB                    |
+| 缓存   | Caffeine                               |
+| 接口文档 | SpringDoc OpenAPI 3.0.0                |
+| 工具   | Lombok                                 |
+| 开发   | Spring Boot DevTools                   |
+| 测试   | Spring WebMVC Test                     |
+| 构建   | Maven                                  |
+| 格式化  | Spotless + Palantir Java Format 3.10.3 |
 
 # 专项规范
 
@@ -55,6 +55,8 @@
 其他类型的任务不在这里进行固定流程规范。
 
 在正式开始任务之前应当先辨别任务类型，再遵循其流程进行。
+
+**特别注意：任何非开发类任务都必须保证只读，禁止申请提权，禁止声明提权被拒绝。**
 
 ## 规划类任务
 
@@ -123,6 +125,7 @@
 - 思考过程以及正文输出都使用中文进行。
 - 正文输出的内容要确保简洁明确，确保内容确实是用户需要明确知道的，不要引入大量提高阅读理解成本的信息噪声。
 - 禁止以思考内容代替正文输出。
+- 禁止大量使用“不……”之类的负面陈述，你必须明白人类的逻辑语言是以白名单为主。负面陈述只应在必要时用作强调，其它情况下的负面陈述是完全的信息噪声，除了提高理解成本以外几乎没有有效信息
 
 ## 提出问题
 
