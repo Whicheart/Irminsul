@@ -4,7 +4,9 @@ import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
@@ -65,6 +67,30 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ConstraintViolationException.class)
     public ResponseEntity<Result<Void>> handleConstraintViolation(ConstraintViolationException e) {
         log.warn("参数校验失败: {}", e.getMessage());
+        return invalidParameter();
+    }
+
+    /**
+     * 处理请求体无法解析或缺失
+     *
+     * @param e 请求体解析异常
+     * @return 400 统一响应
+     */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<Result<Void>> handleNotReadable(HttpMessageNotReadableException e) {
+        log.warn("请求体解析失败: {}", e.getMessage());
+        return invalidParameter();
+    }
+
+    /**
+     * 处理请求体字段校验失败
+     *
+     * @param e 请求体校验异常
+     * @return 400 统一响应
+     */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Result<Void>> handleBodyValidation(MethodArgumentNotValidException e) {
+        log.warn("请求体校验失败: {}", e.getMessage());
         return invalidParameter();
     }
 
