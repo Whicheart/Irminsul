@@ -7,6 +7,11 @@ spring:
   mongodb:
     # 连接串；本地默认连接本机 GI 库，部署时用环境变量 MONGODB_URI 覆盖
     uri: ${MONGODB_URI:mongodb://localhost:27017/GI}
+  # Spring Data MongoDB 配置
+  data:
+    mongodb:
+      # 启动时按实体注解创建索引
+      auto-index-creation: true
   # JSON 序列化配置：缩进输出，便于调试与人工比对
   jackson:
     serialization:
@@ -16,3 +21,14 @@ spring:
 server:
   # 服务端口
   port: 8080
+
+# Enka 接入配置
+enka:
+  # UID 接口基础地址
+  base-url: "${ENKA_BASE_URL:https://enka.network/api/uid}"
+  # 建立连接超时
+  connect-timeout: "${ENKA_CONNECT_TIMEOUT:5s}"
+  # 单次请求超时
+  request-timeout: "${ENKA_REQUEST_TIMEOUT:15s}"
+  # 请求 Enka 时携带的 User-Agent
+  user-agent: "${ENKA_USER_AGENT:irminsul/0.0.1}"
