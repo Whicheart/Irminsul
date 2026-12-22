@@ -15,6 +15,10 @@ public final class FightPropUtil {
             return "未知";
         }
         return switch (stat) {
+            case "FIGHT_PROP_BASE_ATTACK" -> "基础攻击力";
+            case "FIGHT_PROP_HP" -> "生命值";
+            case "FIGHT_PROP_ATTACK" -> "攻击力";
+            case "FIGHT_PROP_DEFENSE" -> "防御力";
             case "FIGHT_PROP_HP_PERCENT" -> "生命值";
             case "FIGHT_PROP_ATTACK_PERCENT" -> "攻击力";
             case "FIGHT_PROP_DEFENSE_PERCENT" -> "防御力";
@@ -32,6 +36,34 @@ public final class FightPropUtil {
             case "FIGHT_PROP_GRASS_ADD_HURT" -> "草元素伤害加成";
             case "FIGHT_PROP_PHYSICAL_ADD_HURT" -> "物理伤害加成";
             default -> "未知";
+        };
+    }
+
+    /**
+     * 把 Enka fightPropMap 的数字属性 ID 转换为中文属性名
+     *
+     * @param propId Enka 属性 ID
+     * @return 中文属性名，未收录的返回 null
+     */
+    public static String translateFightPropId(int propId) {
+        return switch (propId) {
+            case 2000 -> "生命值上限";
+            case 2001 -> "攻击力";
+            case 2002 -> "防御力";
+            case 28 -> "元素精通";
+            case 20 -> "暴击率";
+            case 22 -> "暴击伤害";
+            case 23 -> "元素充能效率";
+            case 26 -> "治疗加成";
+            case 30 -> "物理伤害加成";
+            case 40 -> "火元素伤害加成";
+            case 41 -> "雷元素伤害加成";
+            case 42 -> "水元素伤害加成";
+            case 43 -> "草元素伤害加成";
+            case 44 -> "风元素伤害加成";
+            case 45 -> "岩元素伤害加成";
+            case 46 -> "冰元素伤害加成";
+            default -> null;
         };
     }
 }
