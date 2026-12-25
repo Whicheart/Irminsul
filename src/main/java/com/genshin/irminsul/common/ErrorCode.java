@@ -14,7 +14,6 @@ public enum ErrorCode {
     UID_NOT_FOUND(404, "UID不存在"),
     UID_NOT_BOUND(404, "账号未绑定该 UID"),
     SYNC_CODE_INVALID(404, "同步码无效"),
-    CURRENT_UID_UNAVAILABLE(404, "当前没有可查看的 UID"),
     CHARACTER_DATA_NOT_FOUND(404, "角色数据不存在"),
     BACKPACK_ARTIFACT_NOT_FOUND(404, "圣遗物不存在"),
     UID_ALREADY_BOUND(409, "该 UID 已绑定"),
