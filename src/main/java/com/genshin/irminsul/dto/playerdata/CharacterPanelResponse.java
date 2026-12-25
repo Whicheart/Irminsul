@@ -3,12 +3,9 @@ package com.genshin.irminsul.dto.playerdata;
 import java.util.List;
 import lombok.Data;
 
-/** 当前查看 UID 的角色面板 */
+/** 指定 UID 的角色面板 */
 @Data
 public class CharacterPanelResponse {
-
-    // 当前查看 UID
-    private Integer currentUid;
 
     // 角色基础信息
     private Integer avatarId;

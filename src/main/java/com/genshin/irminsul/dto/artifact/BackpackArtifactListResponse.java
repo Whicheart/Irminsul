@@ -3,7 +3,7 @@ package com.genshin.irminsul.dto.artifact;
 import java.util.List;
 import lombok.Data;
 
-/** 当前查看 UID 的圣遗物背包列表 */
+/** 指定 UID 的圣遗物背包列表 */
 @Data
 public class BackpackArtifactListResponse {
 

@@ -3,7 +3,7 @@ package com.genshin.irminsul.dto.account;
 import lombok.Data;
 import tools.jackson.databind.JsonNode;
 
-/** 账号总览：绑定信息与当前查看 UID 的玩家信息 */
+/** 账号总览：绑定信息与指定 UID 的玩家信息 */
 @Data
 public class AccountOverviewResponse {
 

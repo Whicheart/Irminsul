@@ -16,9 +16,6 @@ public class AccountResponse {
     // 默认 UID 对应快照中的昵称，无可用昵称时为 null
     private String defaultUidNickname;
 
-    // 当前查看 UID，无绑定 UID 时为 null
-    private Integer currentUid;
-
     // 按绑定先后排列的 UID 列表
     private List<BoundUid> boundUids;
 
@@ -34,8 +31,5 @@ public class AccountResponse {
 
         // 是否为默认 UID
         private Boolean isDefault;
-
-        // 是否为当前查看 UID
-        private Boolean isCurrent;
     }
 }

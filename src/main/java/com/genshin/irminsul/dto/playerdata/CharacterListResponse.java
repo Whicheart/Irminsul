@@ -3,12 +3,9 @@ package com.genshin.irminsul.dto.playerdata;
 import java.util.List;
 import lombok.Data;
 
-/** 当前展示柜角色列表 */
+/** 指定 UID 的展示柜角色列表 */
 @Data
 public class CharacterListResponse {
-
-    // 当前查看 UID，无可用 UID 时为 null
-    private Integer currentUid;
 
     // 展示柜角色简要信息
     private List<CharacterBrief> characters;
