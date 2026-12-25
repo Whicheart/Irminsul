@@ -26,6 +26,7 @@ import com.genshin.irminsul.service.PlayerDataService;
 import com.genshin.irminsul.service.PlayerDataSnapshotService;
 import com.genshin.irminsul.util.FightPropUtil;
 import com.genshin.irminsul.util.TextMapChsUtil;
+import com.genshin.irminsul.util.UidUtil;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -99,28 +100,25 @@ public class PlayerDataServiceImpl implements PlayerDataService {
     private final ProudSkillRepository proudSkillRepository;
 
     /**
-     * 手动刷新当前查看 UID 的 Enka 数据
+     * 手动刷新指定 UID 的 Enka 数据
      *
      * @param accountId 平台账号标识
+     * @param uid       9 位原神 UID 文本
      */
     @Override
-    public void refreshCurrentUid(String accountId) {
-        Account account = loadAccount(accountId);
-        Integer currentUid = account.getCurrentUid();
-        if (currentUid == null) {
-            throw new BizException(ErrorCode.CURRENT_UID_UNAVAILABLE);
-        }
+    public void refreshUid(String accountId, String uid) {
+        int parsedUid = requireBoundUid(accountId, uid);
 
         EnkaFetchResponse fetch;
         try {
-            fetch = enkaService.fetch(currentUid);
+            fetch = enkaService.fetch(parsedUid);
         } catch (RuntimeException e) {
-            log.error("刷新时获取数据异常: accountId={}, uid={}", accountId, currentUid, e);
+            log.error("刷新时获取数据异常: accountId={}, uid={}", accountId, parsedUid, e);
             throw new BizException(ErrorCode.REFRESH_INTERNAL_ERROR);
         }
         EnkaFetchResponse.Status status = fetch.getStatus();
         if (status == null) {
-            log.error("刷新获取结果缺少状态: accountId={}, uid={}", accountId, currentUid);
+            log.error("刷新获取结果缺少状态: accountId={}, uid={}", accountId, parsedUid);
             throw new BizException(ErrorCode.REFRESH_INTERNAL_ERROR);
         }
 
@@ -128,13 +126,13 @@ public class PlayerDataServiceImpl implements PlayerDataService {
             case SUCCESS -> {
                 EnkaResponse response = fetch.getResponse();
                 if (response == null) {
-                    log.error("刷新成功结果缺少响应数据: accountId={}, uid={}", accountId, currentUid);
+                    log.error("刷新成功结果缺少响应数据: accountId={}, uid={}", accountId, parsedUid);
                     throw new BizException(ErrorCode.REFRESH_INTERNAL_ERROR);
                 }
                 try {
-                    playerDataSnapshotService.saveSuccessfulFetch(accountId, currentUid, response);
+                    playerDataSnapshotService.saveSuccessfulFetch(accountId, parsedUid, response);
                 } catch (RuntimeException e) {
-                    log.error("刷新后保存数据异常: accountId={}, uid={}", accountId, currentUid, e);
+                    log.error("刷新后保存数据异常: accountId={}, uid={}", accountId, parsedUid, e);
                     throw new BizException(ErrorCode.REFRESH_INTERNAL_ERROR);
                 }
             }
@@ -148,22 +146,20 @@ public class PlayerDataServiceImpl implements PlayerDataService {
     }
 
     /**
-     * 查询账号总览
+     * 查询指定 UID 的总览
      *
      * @param accountId 平台账号标识
-     * @return 账号摘要与当前查看 UID 的玩家信息
+     * @param uid       9 位原神 UID 文本
+     * @return 账号摘要与指定 UID 的玩家信息
      */
     @Override
-    public AccountOverviewResponse getOverview(String accountId) {
+    public AccountOverviewResponse getOverview(String accountId, String uid) {
+        int parsedUid = requireBoundUid(accountId, uid);
         AccountResponse account = accountService.getAccount(accountId);
         AccountOverviewResponse response = new AccountOverviewResponse();
         response.setAccount(account);
-        Integer currentUid = account.getCurrentUid();
-        if (currentUid == null) {
-            return response;
-        }
         UidSnapshot snapshot = uidSnapshotRepository
-                .findByAccountIdAndUid(accountId, currentUid)
+                .findByAccountIdAndUid(accountId, parsedUid)
                 .orElse(null);
         if (snapshot == null) {
             return response;
@@ -182,25 +178,20 @@ public class PlayerDataServiceImpl implements PlayerDataService {
     }
 
     /**
-     * 查询当前展示柜角色列表
+     * 查询指定 UID 的展示柜角色列表
      *
      * @param accountId 平台账号标识
+     * @param uid       9 位原神 UID 文本
      * @return 角色简要列表
      */
     @Override
-    public CharacterListResponse getCharacters(String accountId) {
+    public CharacterListResponse getCharacters(String accountId, String uid) {
+        int parsedUid = requireBoundUid(accountId, uid);
         CharacterListResponse response = new CharacterListResponse();
         List<CharacterListResponse.CharacterBrief> characters = new ArrayList<>();
         response.setCharacters(characters);
-        Account account = loadAccount(accountId);
-        Integer currentUid = account.getCurrentUid();
-        response.setCurrentUid(currentUid);
-        if (currentUid == null) {
-            return response;
-        }
-
         UidSnapshot snapshot = uidSnapshotRepository
-                .findByAccountIdAndUid(accountId, currentUid)
+                .findByAccountIdAndUid(accountId, parsedUid)
                 .orElse(null);
         if (snapshot == null) {
             return response;
@@ -263,24 +254,21 @@ public class PlayerDataServiceImpl implements PlayerDataService {
     }
 
     /**
-     * 查询当前展示柜中指定角色的面板
+     * 查询指定 UID 的展示柜中指定角色的面板
      *
      * @param accountId 平台账号标识
+     * @param uid       9 位原神 UID 文本
      * @param avatarId  角色 ID
      * @return 角色面板
      */
     @Override
-    public CharacterPanelResponse getCharacterPanel(String accountId, Integer avatarId) {
+    public CharacterPanelResponse getCharacterPanel(String accountId, String uid, Integer avatarId) {
         if (avatarId == null) {
             throw new BizException(ErrorCode.INVALID_PARAMETER);
         }
-        Account account = loadAccount(accountId);
-        Integer currentUid = account.getCurrentUid();
-        if (currentUid == null) {
-            throw new BizException(ErrorCode.CURRENT_UID_UNAVAILABLE);
-        }
+        int parsedUid = requireBoundUid(accountId, uid);
         UidSnapshot snapshot = uidSnapshotRepository
-                .findByAccountIdAndUid(accountId, currentUid)
+                .findByAccountIdAndUid(accountId, parsedUid)
                 .orElse(null);
         if (snapshot == null) {
             throw new BizException(ErrorCode.CHARACTER_DATA_NOT_FOUND);
@@ -290,7 +278,7 @@ public class PlayerDataServiceImpl implements PlayerDataService {
         if (avatarNode == null) {
             throw new BizException(ErrorCode.CHARACTER_DATA_NOT_FOUND);
         }
-        return buildCharacterPanel(currentUid, avatarId, avatarNode);
+        return buildCharacterPanel(avatarId, avatarNode);
     }
 
     // 在快照中查找指定角色条目
@@ -312,9 +300,8 @@ public class PlayerDataServiceImpl implements PlayerDataService {
     }
 
     // 组装角色面板 DTO
-    private CharacterPanelResponse buildCharacterPanel(Integer currentUid, int avatarId, JsonNode avatarNode) {
+    private CharacterPanelResponse buildCharacterPanel(int avatarId, JsonNode avatarNode) {
         CharacterPanelResponse response = new CharacterPanelResponse();
-        response.setCurrentUid(currentUid);
         response.setAvatarId(avatarId);
         response.setLevel(readAvatarLevel(avatarNode));
 
@@ -723,6 +710,20 @@ public class PlayerDataServiceImpl implements PlayerDataService {
             return null;
         }
         return node.asInt();
+    }
+
+    // 校验路径 UID 格式并确认 UID 已绑定到当前账号
+    private int requireBoundUid(String accountId, String uid) {
+        Integer parsedUid = UidUtil.parseUid(uid);
+        if (parsedUid == null) {
+            throw new BizException(ErrorCode.INVALID_PARAMETER);
+        }
+        Account account = loadAccount(accountId);
+        List<Integer> boundUids = account.getBoundUids() == null ? List.of() : account.getBoundUids();
+        if (!boundUids.contains(parsedUid)) {
+            throw new BizException(ErrorCode.UID_NOT_BOUND);
+        }
+        return parsedUid;
     }
 
     // 读取账号，账号缺失按会话失效处理
