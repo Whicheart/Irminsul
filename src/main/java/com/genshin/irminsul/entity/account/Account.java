@@ -22,10 +22,6 @@ public class Account {
     @Indexed(unique = true, name = "account_sync_code_unique")
     private String syncCode;
 
-    // 当前查看 UID，没有可查看 UID 时为空
-    @Field("currentUid")
-    private Integer currentUid;
-
     // 按绑定先后保存的 UID 列表，首个为默认 UID
     @Field("boundUids")
     private List<Integer> boundUids;
