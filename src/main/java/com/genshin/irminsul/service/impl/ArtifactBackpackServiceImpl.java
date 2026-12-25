@@ -13,6 +13,7 @@ import com.genshin.irminsul.repository.reliquary.ReliquarySetRepository;
 import com.genshin.irminsul.service.ArtifactBackpackService;
 import com.genshin.irminsul.util.FightPropUtil;
 import com.genshin.irminsul.util.TextMapChsUtil;
+import com.genshin.irminsul.util.UidUtil;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -56,9 +57,10 @@ public class ArtifactBackpackServiceImpl implements ArtifactBackpackService {
     private final JsonMapper jsonMapper;
 
     /**
-     * 查询当前查看 UID 的圣遗物背包列表
+     * 查询指定 UID 的圣遗物背包列表
      *
      * @param accountId  平台账号标识
+     * @param uid        9 位原神 UID 文本
      * @param setIds     套装 ID 筛选，可选
      * @param ranks      稀有度筛选，可选
      * @param equipTypes 部位类型筛选，可选
@@ -66,7 +68,7 @@ public class ArtifactBackpackServiceImpl implements ArtifactBackpackService {
      */
     @Override
     public BackpackArtifactListResponse getArtifacts(
-            String accountId, List<Integer> setIds, List<Integer> ranks, List<String> equipTypes) {
+            String accountId, String uid, List<Integer> setIds, List<Integer> ranks, List<String> equipTypes) {
         BackpackArtifactListResponse response = new BackpackArtifactListResponse();
         List<BackpackArtifactListResponse.BackpackArtifactItem> items = new ArrayList<>();
         List<BackpackArtifactListResponse.ArtifactSetCount> setCounts = new ArrayList<>();
@@ -74,13 +76,8 @@ public class ArtifactBackpackServiceImpl implements ArtifactBackpackService {
         response.setSetCounts(setCounts);
 
         validateRanks(ranks);
-        Account account = loadAccount(accountId);
-        Integer currentUid = account.getCurrentUid();
-        if (currentUid == null) {
-            return response;
-        }
-
-        List<BackpackArtifact> all = artifactRepository.findByAccountIdAndUid(accountId, currentUid);
+        int parsedUid = requireBoundUid(accountId, uid);
+        List<BackpackArtifact> all = artifactRepository.findByAccountIdAndUid(accountId, parsedUid);
         if (all.isEmpty()) {
             return response;
         }
@@ -131,20 +128,22 @@ public class ArtifactBackpackServiceImpl implements ArtifactBackpackService {
     }
 
     /**
-     * 从当前查看 UID 的背包中删除一件圣遗物
+     * 从指定 UID 的背包中删除一件圣遗物
      *
      * @param accountId  平台账号标识
+     * @param uid        9 位原神 UID 文本
      * @param artifactId 背包条目标识
      */
     @Override
-    public void deleteArtifact(String accountId, String artifactId) {
-        Account account = loadAccount(accountId);
-        Integer currentUid = account.getCurrentUid();
-        if (currentUid == null || artifactId == null || artifactId.isBlank()) {
+    public void deleteArtifact(String accountId, String uid, String artifactId) {
+        int parsedUid = requireBoundUid(accountId, uid);
+        if (artifactId == null || artifactId.isBlank()) {
             throw new BizException(ErrorCode.BACKPACK_ARTIFACT_NOT_FOUND);
         }
         BackpackArtifact artifact = artifactRepository.findById(artifactId).orElse(null);
-        if (artifact == null || !accountId.equals(artifact.getAccountId()) || !currentUid.equals(artifact.getUid())) {
+        if (artifact == null
+                || !accountId.equals(artifact.getAccountId())
+                || !Integer.valueOf(parsedUid).equals(artifact.getUid())) {
             throw new BizException(ErrorCode.BACKPACK_ARTIFACT_NOT_FOUND);
         }
         artifactRepository.delete(artifact);
@@ -235,6 +234,20 @@ public class ArtifactBackpackServiceImpl implements ArtifactBackpackService {
                 throw new BizException(ErrorCode.INVALID_PARAMETER);
             }
         }
+    }
+
+    // 校验路径 UID 格式并确认 UID 已绑定到当前账号
+    private int requireBoundUid(String accountId, String uid) {
+        Integer parsedUid = UidUtil.parseUid(uid);
+        if (parsedUid == null) {
+            throw new BizException(ErrorCode.INVALID_PARAMETER);
+        }
+        Account account = loadAccount(accountId);
+        List<Integer> boundUids = account.getBoundUids() == null ? List.of() : account.getBoundUids();
+        if (!boundUids.contains(parsedUid)) {
+            throw new BizException(ErrorCode.UID_NOT_BOUND);
+        }
+        return parsedUid;
     }
 
     // 读取账号，账号已不存在时按会话失效处理
