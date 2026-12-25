@@ -15,22 +15,23 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * 圣遗物背包接口
+ * 指定 UID 的圣遗物背包接口
  *
- * <p>列表接口按当前查看 UID 查询，并支持套装、稀有度与部位三类筛选条件
+ * <p>列表接口按路径中的 UID 查询，并支持套装、稀有度与部位三类筛选条件
  */
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/account/artifacts")
+@RequestMapping("/api/account/uids/{uid}/artifacts")
 public class ArtifactBackpackController {
 
     // 圣遗物背包业务
     private final ArtifactBackpackService artifactBackpackService;
 
     /**
-     * 查询当前查看 UID 的圣遗物背包
+     * 查询指定 UID 的圣遗物背包
      *
      * @param accountId  当前平台账号标识
+     * @param uid        9 位原神 UID 文本
      * @param setIds     套装筛选，可选
      * @param ranks      稀有度筛选，可选
      * @param equipTypes 部位类型筛选，可选
@@ -39,23 +40,27 @@ public class ArtifactBackpackController {
     @GetMapping
     public Result<BackpackArtifactListResponse> getArtifacts(
             @RequestAttribute(SessionAttributes.ACCOUNT_ID) String accountId,
+            @PathVariable String uid,
             @RequestParam(required = false) List<Integer> setIds,
             @RequestParam(required = false) List<Integer> ranks,
             @RequestParam(required = false) List<String> equipTypes) {
-        return Result.ok(artifactBackpackService.getArtifacts(accountId, setIds, ranks, equipTypes));
+        return Result.ok(artifactBackpackService.getArtifacts(accountId, uid, setIds, ranks, equipTypes));
     }
 
     /**
-     * 删除当前查看 UID 背包中的一件圣遗物
+     * 删除指定 UID 背包中的一件圣遗物
      *
      * @param accountId  当前平台账号标识
+     * @param uid        9 位原神 UID 文本
      * @param artifactId 背包条目标识
      * @return 空响应
      */
     @DeleteMapping("/{id}")
     public Result<Void> deleteArtifact(
-            @RequestAttribute(SessionAttributes.ACCOUNT_ID) String accountId, @PathVariable("id") String artifactId) {
-        artifactBackpackService.deleteArtifact(accountId, artifactId);
+            @RequestAttribute(SessionAttributes.ACCOUNT_ID) String accountId,
+            @PathVariable String uid,
+            @PathVariable("id") String artifactId) {
+        artifactBackpackService.deleteArtifact(accountId, uid, artifactId);
         return Result.ok();
     }
 }

@@ -25,52 +25,58 @@ public class PlayerDataController {
     private final PlayerDataService playerDataService;
 
     /**
-     * 手动刷新当前查看 UID 的数据
+     * 手动刷新指定 UID 的数据
      *
      * @param accountId 当前平台账号标识
+     * @param uid       9 位原神 UID 文本
      * @return 空响应
      */
-    @PostMapping("/refresh")
-    public Result<Void> refresh(@RequestAttribute(SessionAttributes.ACCOUNT_ID) String accountId) {
-        playerDataService.refreshCurrentUid(accountId);
+    @PostMapping("/uids/{uid}/refresh")
+    public Result<Void> refresh(
+            @RequestAttribute(SessionAttributes.ACCOUNT_ID) String accountId, @PathVariable String uid) {
+        playerDataService.refreshUid(accountId, uid);
         return Result.ok();
     }
 
     /**
-     * 查询账号总览
+     * 查询指定 UID 的总览
      *
      * @param accountId 当前平台账号标识
-     * @return 账号摘要与当前查看 UID 的玩家信息
+     * @param uid       9 位原神 UID 文本
+     * @return 账号摘要与指定 UID 的玩家信息
      */
-    @GetMapping("/overview")
+    @GetMapping("/uids/{uid}/overview")
     public Result<AccountOverviewResponse> getOverview(
-            @RequestAttribute(SessionAttributes.ACCOUNT_ID) String accountId) {
-        return Result.ok(playerDataService.getOverview(accountId));
+            @RequestAttribute(SessionAttributes.ACCOUNT_ID) String accountId, @PathVariable String uid) {
+        return Result.ok(playerDataService.getOverview(accountId, uid));
     }
 
     /**
-     * 查询当前展示柜角色列表
+     * 查询指定 UID 的展示柜角色列表
      *
      * @param accountId 当前平台账号标识
+     * @param uid       9 位原神 UID 文本
      * @return 角色简要列表
      */
-    @GetMapping("/characters")
+    @GetMapping("/uids/{uid}/characters")
     public Result<CharacterListResponse> getCharacters(
-            @RequestAttribute(SessionAttributes.ACCOUNT_ID) String accountId) {
-        return Result.ok(playerDataService.getCharacters(accountId));
+            @RequestAttribute(SessionAttributes.ACCOUNT_ID) String accountId, @PathVariable String uid) {
+        return Result.ok(playerDataService.getCharacters(accountId, uid));
     }
 
     /**
-     * 查询当前展示柜中指定角色的面板
+     * 查询指定 UID 的展示柜中指定角色的面板
      *
      * @param accountId 当前平台账号标识
+     * @param uid       9 位原神 UID 文本
      * @param avatarId  角色 ID
      * @return 角色面板
      */
-    @GetMapping("/characters/{avatarId}")
+    @GetMapping("/uids/{uid}/characters/{avatarId}")
     public Result<CharacterPanelResponse> getCharacterPanel(
             @RequestAttribute(SessionAttributes.ACCOUNT_ID) String accountId,
+            @PathVariable String uid,
             @PathVariable @Positive Integer avatarId) {
-        return Result.ok(playerDataService.getCharacterPanel(accountId, avatarId));
+        return Result.ok(playerDataService.getCharacterPanel(accountId, uid, avatarId));
     }
 }
