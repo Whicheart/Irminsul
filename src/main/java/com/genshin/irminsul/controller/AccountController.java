@@ -4,7 +4,6 @@ import com.genshin.irminsul.common.Result;
 import com.genshin.irminsul.common.SessionAttributes;
 import com.genshin.irminsul.dto.account.AccountBindRequest;
 import com.genshin.irminsul.dto.account.AccountBindResponse;
-import com.genshin.irminsul.dto.account.AccountCurrentUidRequest;
 import com.genshin.irminsul.dto.account.AccountResponse;
 import com.genshin.irminsul.dto.account.AccountSyncCodeResponse;
 import com.genshin.irminsul.dto.account.AccountSyncRequest;
@@ -15,7 +14,6 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -81,20 +79,6 @@ public class AccountController {
     @GetMapping
     public Result<AccountResponse> getAccount(@RequestAttribute(SessionAttributes.ACCOUNT_ID) String accountId) {
         return Result.ok(accountService.getAccount(accountId));
-    }
-
-    /**
-     * 切换当前查看 UID
-     *
-     * @param accountId 当前平台账号标识
-     * @param request   切换请求
-     * @return 切换后的平台账号摘要
-     */
-    @PutMapping("/current-uid")
-    public Result<AccountResponse> switchCurrentUid(
-            @RequestAttribute(SessionAttributes.ACCOUNT_ID) String accountId,
-            @RequestBody AccountCurrentUidRequest request) {
-        return Result.ok(accountService.switchCurrentUid(accountId, request == null ? null : request.getUid()));
     }
 
     /**
