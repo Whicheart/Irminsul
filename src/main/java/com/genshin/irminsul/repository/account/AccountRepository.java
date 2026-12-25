@@ -31,40 +31,6 @@ public interface AccountRepository extends MongoRepository<Account, String> {
     long addBoundUidIfAbsent(String accountId, Integer uid);
 
     /**
-     * 当前查看 UID 为空时，设置当前查看 UID
-     *
-     * @param accountId 平台账号标识
-     * @param uid       要设置的 UID
-     * @return 实际更新数量
-     */
-    @Query("{ '_id': ?0, 'currentUid': null }")
-    @Update("{ '$set': { 'currentUid': ?1 } }")
-    long initializeCurrentUidIfAbsent(String accountId, Integer uid);
-
-    /**
-     * UID 已绑定在账号内时设置当前查看 UID
-     *
-     * @param accountId 平台账号标识
-     * @param uid       要切换到的 UID
-     * @return 实际更新数量
-     */
-    @Query("{ '_id': ?0, 'boundUids': ?1 }")
-    @Update("{ '$set': { 'currentUid': ?1 } }")
-    long setCurrentUidIfBound(String accountId, Integer uid);
-
-    /**
-     * 当前查看 UID 仍为旧值时替换为新的 UID，用于解绑后的兜底切换
-     *
-     * @param accountId 平台账号标识
-     * @param oldUid    旧当前查看 UID
-     * @param newUid    新当前查看 UID，没有剩余 UID 时为 null
-     * @return 实际更新数量
-     */
-    @Query("{ '_id': ?0, 'currentUid': ?1 }")
-    @Update("{ '$set': { 'currentUid': ?2 } }")
-    long replaceCurrentUidIfMatches(String accountId, Integer oldUid, Integer newUid);
-
-    /**
      * 从绑定列表中移除 UID
      *
      * @param accountId 平台账号标识
