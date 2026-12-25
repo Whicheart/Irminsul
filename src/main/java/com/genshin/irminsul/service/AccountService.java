@@ -42,15 +42,6 @@ public interface AccountService {
     AccountResponse getAccount(String accountId);
 
     /**
-     * 切换当前查看 UID
-     *
-     * @param accountId 平台账号标识
-     * @param uid       已绑定的 9 位原神 UID 文本
-     * @return 切换后的平台账号摘要
-     */
-    AccountResponse switchCurrentUid(String accountId, String uid);
-
-    /**
      * 查看当前同步码
      *
      * @param accountId 平台账号标识

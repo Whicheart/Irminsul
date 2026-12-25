@@ -17,6 +17,7 @@ import com.genshin.irminsul.service.AccountService;
 import com.genshin.irminsul.service.ArtifactBackpackService;
 import com.genshin.irminsul.service.EnkaService;
 import com.genshin.irminsul.service.PlayerDataSnapshotService;
+import com.genshin.irminsul.util.UidUtil;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -28,7 +29,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
-import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,9 +41,6 @@ public class AccountServiceImpl implements AccountService {
 
     // 单个账号最多绑定的 UID 数量
     private static final int MAX_BOUND_UIDS = 5;
-
-    // 9 位数字 UID 校验规则
-    private static final Pattern UID_PATTERN = Pattern.compile("[0-9]{9}");
 
     // Bearer 令牌前缀
     private static final String BEARER_PREFIX = "Bearer ";
@@ -93,7 +90,6 @@ public class AccountServiceImpl implements AccountService {
         account.setId(UUID.randomUUID().toString());
         account.setSyncCode(generateSyncCode());
         account.setBoundUids(new ArrayList<>(List.of(parsedUid)));
-        account.setCurrentUid(parsedUid);
         account.setCreatedAt(Instant.now());
         accountRepository.save(account);
         String sessionToken = createSession(account.getId());
@@ -146,7 +142,6 @@ public class AccountServiceImpl implements AccountService {
             throw new BizException(ErrorCode.UNAUTHORIZED);
         }
 
-        ensureCurrentUid(accountId);
         String fetchMessage = storeBindFetchResult(accountId, parsedUid, fetch);
         AccountBindResponse response = new AccountBindResponse();
         response.setAccount(toAccountResponse(loadAccount(accountId)));
@@ -173,12 +168,6 @@ public class AccountServiceImpl implements AccountService {
             throw new BizException(ErrorCode.UID_NOT_BOUND);
         }
 
-        Account latest = loadAccount(accountId);
-        if (Integer.valueOf(parsedUid).equals(latest.getCurrentUid())) {
-            List<Integer> remaining = latest.getBoundUids() == null ? List.of() : latest.getBoundUids();
-            Integer newCurrentUid = remaining.isEmpty() ? null : remaining.get(0);
-            accountRepository.replaceCurrentUidIfMatches(accountId, parsedUid, newCurrentUid);
-        }
         uidSnapshotRepository.deleteByAccountIdAndUid(accountId, parsedUid);
         artifactBackpackService.deleteByUid(accountId, parsedUid);
     }
@@ -191,32 +180,6 @@ public class AccountServiceImpl implements AccountService {
      */
     @Override
     public AccountResponse getAccount(String accountId) {
-        return toAccountResponse(loadAccount(accountId));
-    }
-
-    /**
-     * 切换当前查看 UID
-     *
-     * @param accountId 平台账号标识
-     * @param uid       已绑定的 9 位原神 UID 文本
-     * @return 切换后的平台账号摘要
-     */
-    @Override
-    public AccountResponse switchCurrentUid(String accountId, String uid) {
-        int parsedUid = parseUid(uid);
-        Account account = loadAccount(accountId);
-        List<Integer> boundUids = account.getBoundUids() == null ? List.of() : account.getBoundUids();
-        if (!boundUids.contains(parsedUid)) {
-            throw new BizException(ErrorCode.UID_NOT_BOUND);
-        }
-        long updated = accountRepository.setCurrentUidIfBound(accountId, parsedUid);
-        if (updated == 0) {
-            Account latest = loadAccount(accountId);
-            if (!Integer.valueOf(parsedUid).equals(latest.getCurrentUid())) {
-                throw new BizException(ErrorCode.UID_NOT_BOUND);
-            }
-            return toAccountResponse(latest);
-        }
         return toAccountResponse(loadAccount(accountId));
     }
 
@@ -325,15 +288,12 @@ public class AccountServiceImpl implements AccountService {
     }
 
     // 校验并解析 9 位数字 UID
-    static int parseUid(String uid) {
-        if (uid == null) {
+    private static int parseUid(String uid) {
+        Integer parsedUid = UidUtil.parseUid(uid);
+        if (parsedUid == null) {
             throw new BizException(ErrorCode.INVALID_PARAMETER);
         }
-        String trimmedUid = uid.trim();
-        if (!UID_PATTERN.matcher(trimmedUid).matches()) {
-            throw new BizException(ErrorCode.INVALID_PARAMETER);
-        }
-        return Integer.parseInt(trimmedUid);
+        return parsedUid;
     }
 
     // 生成同步码
@@ -406,15 +366,6 @@ public class AccountServiceImpl implements AccountService {
         };
     }
 
-    // 账号当前查看 UID 为空且已有绑定时，把最早绑定的 UID 设为当前查看 UID
-    private void ensureCurrentUid(String accountId) {
-        Account account = loadAccount(accountId);
-        List<Integer> boundUids = account.getBoundUids() == null ? List.of() : account.getBoundUids();
-        if (account.getCurrentUid() == null && !boundUids.isEmpty()) {
-            accountRepository.initializeCurrentUidIfAbsent(accountId, boundUids.get(0));
-        }
-    }
-
     // 把账号实体组装为摘要 DTO
     private AccountResponse toAccountResponse(Account account) {
         Map<Integer, String> nicknames = new HashMap<>();
@@ -423,13 +374,11 @@ public class AccountServiceImpl implements AccountService {
         }
         List<Integer> boundUids = account.getBoundUids() == null ? List.of() : account.getBoundUids();
         Integer defaultUid = boundUids.isEmpty() ? null : boundUids.get(0);
-        Integer currentUid = account.getCurrentUid();
 
         AccountResponse response = new AccountResponse();
         response.setAccountId(account.getId());
         response.setDefaultUid(defaultUid);
         response.setDefaultUidNickname(defaultUid == null ? null : nicknames.get(defaultUid));
-        response.setCurrentUid(currentUid);
         List<AccountResponse.BoundUid> boundUidResponses = new ArrayList<>();
         for (Integer uid : boundUids) {
             if (uid == null) {
@@ -439,7 +388,6 @@ public class AccountServiceImpl implements AccountService {
             boundUid.setUid(uid);
             boundUid.setNickname(nicknames.get(uid));
             boundUid.setIsDefault(uid.equals(defaultUid));
-            boundUid.setIsCurrent(uid.equals(currentUid));
             boundUidResponses.add(boundUid);
         }
         response.setBoundUids(boundUidResponses);
