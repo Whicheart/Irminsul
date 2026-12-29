@@ -1,0 +1,12 @@
+{
+  "FIGHT_PROP_HP_PERCENT":        { "numerator": 622, "denominator": 466  },
+  "FIGHT_PROP_ATTACK_PERCENT":    { "numerator": 622, "denominator": 466  },
+  "FIGHT_PROP_DEFENSE_PERCENT":   { "numerator": 622, "denominator": 583  },
+  "FIGHT_PROP_ELEMENT_MASTERY":   { "numerator": 622, "denominator": 1865 },
+  "FIGHT_PROP_CHARGE_EFFICIENCY": { "numerator": 622, "denominator": 518  },
+  "FIGHT_PROP_CRITICAL":          { "numerator": 2,   "denominator": 1    },
+  "FIGHT_PROP_CRITICAL_HURT":     { "numerator": 1,   "denominator": 1    },
+  "FIGHT_PROP_HEAL_ADD":          { "numerator": 622, "denominator": 359  },
+  "FIGHT_PROP_ELEMENT_ADD_HURT":  { "numerator": 622, "denominator": 466  },
+  "FIGHT_PROP_PHYSICAL_ADD_HURT": { "numerator": 622, "denominator": 583  }
+}
